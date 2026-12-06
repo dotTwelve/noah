@@ -24,6 +24,7 @@ noah/
     ├── favicon-theme.js          # Favicon s podporou light/dark theme
     ├── first-sentence.js         # Ořezání popisu produktu v seznamu
     ├── free-shipping-bar.js      # Lišta dopravy zdarma v košíku
+    ├── hero-motion.js            # Jemná animace hlavního banneru
     ├── mobile-cart-value.js      # Zobrazení hodnoty košíku na mobilu
     ├── product-desc-separator.js # Rozdělení krátkého popisu produktu
     ├── product-slider.js         # Převod gridu produktů na slider
