@@ -5,7 +5,7 @@
  * Efekt se přiřazuje podle názvu souboru obrázku (viz EFFECTS). Snímek bez
  * záznamu dostane jen pomalý zoom. Animuje se pouze transform a opacity,
  * vrstva nezachytává kliknutí a při "omezit pohyb" v systému se nespustí.
- * @version 1.0.1
+ * @version 1.0.2
  */
 (function () {
     'use strict';
@@ -14,7 +14,7 @@
 
     // klíč = část názvu souboru obrázku; x, y = bod v obrázku (0-1), kde efekt vzniká
     const EFFECTS = [
-        { match: '1ay2qw1ay2qw1ay2', type: 'steam', x: 0.795, y: 0.335, size: 0.075 },
+        { match: '1ay2qw1ay2qw1ay2', type: 'steam', x: 0.795, y: 0.335, size: 0.075, mobileFocusX: 0.9 },
         { match: 'zc1z90zc1z90zc1z', type: 'lights', area: [0.38, 0.0, 0.78, 0.3] },
         { match: 'cza1f7cza1f7cza1', type: 'snow', mistY: 0.56 }
     ];
@@ -54,15 +54,26 @@
         img.src = url;
     }
 
-    // poloha bodu obrázku na ploše s background-size: cover, position: center
+    // vodorovné zarovnání obrázku (0-1); na mobilu ho lze posunout k motivu
+    function focusX(entry) {
+        return isSmall() && entry.cfg && entry.cfg.mobileFocusX != null ? entry.cfg.mobileFocusX : 0.5;
+    }
+
+    function applyFocus(entry) {
+        if (!entry.bg || !entry.cfg || entry.cfg.mobileFocusX == null) return;
+        entry.bg.style.backgroundPosition = isSmall() ? (entry.cfg.mobileFocusX * 100) + '% 50%' : '';
+    }
+
+    // poloha bodu obrázku na ploše s background-size: cover
     function place(entry) {
         const W = entry.item.offsetWidth, H = entry.item.offsetHeight;
         if (!W || !H) return;
         const iw = entry.dim[0], ih = entry.dim[1];
         const s = Math.max(W / iw, H / ih);
-        const x = entry.cfg.x * iw * s + (W - iw * s) / 2;
+        applyFocus(entry);
+        const x = entry.cfg.x * iw * s + (W - iw * s) * focusX(entry);
         const y = entry.cfg.y * ih * s + (H - ih * s) / 2;
-        const w = entry.cfg.size * iw * s;
+        const w = entry.cfg.size * iw * s * (isSmall() ? 1.25 : 1);
         const visible = x > w / 2 && x < W - w / 2 && y > 0 && y < H;
         entry.el.style.display = visible ? '' : 'none';
         entry.el.style.left = x + 'px';
@@ -71,7 +82,7 @@
         entry.el.style.height = w * 1.2 + 'px';
     }
 
-    function addSteam(layer, item, cfg, url) {
+    function addSteam(layer, item, cfg, url, bg) {
         const el = document.createElement('div');
         el.className = 'noah-hm-steam';
         for (let i = 0; i < 5; i++) {
@@ -84,7 +95,7 @@
         }
         layer.appendChild(el);
         imageSize(url, function (dim) {
-            const entry = { item: item, el: el, cfg: cfg, dim: dim };
+            const entry = { item: item, el: el, cfg: cfg, dim: dim, bg: bg };
             steamLayers.push(entry);
             place(entry);
         });
@@ -120,9 +131,14 @@
         if (!W || !H) return;
         const iw = entry.dim[0], ih = entry.dim[1];
         const s = Math.max(W / iw, H / ih);
-        entry.dots.forEach(function (d) {
-            d.style.left = (d.dataset.ix * iw * s + (W - iw * s) / 2) + 'px';
-            d.style.top = (d.dataset.iy * ih * s + (H - ih * s) / 2) + 'px';
+        const offX = (W - iw * s) / 2, offY = (H - ih * s) / 2;
+        entry.dots.forEach(function (d, i) {
+            let x = d.dataset.ix * iw * s + offX;
+            const y = d.dataset.iy * ih * s + offY;
+            // světýlko mimo záběr (úzký displej) přesuneme do viditelné části
+            if (x < 8 || x > W - 8) x = 8 + ((i * 0.618) % 1) * (W - 16);
+            d.style.left = x + 'px';
+            d.style.top = Math.max(6, y) + 'px';
         });
     }
 
@@ -160,7 +176,7 @@
             layer.className = 'noah-hm';
             layer.setAttribute('aria-hidden', 'true');
             bg.insertAdjacentElement('afterend', layer);
-            if (cfg.type === 'steam') addSteam(layer, item, cfg, url);
+            if (cfg.type === 'steam') addSteam(layer, item, cfg, url, bg);
             if (cfg.type === 'lights') addLights(layer, item, cfg, url);
             if (cfg.type === 'snow') addSnow(layer, item, cfg);
         }
