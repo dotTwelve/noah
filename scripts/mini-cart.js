@@ -75,7 +75,8 @@
                 const img = row.querySelector('.cart-col-1 img');
                 const qtyInput = row.querySelector('input.QuantityObject');
                 const unitCell = row.querySelector('.cart-col-4');
-                const totalCell = row.querySelector('.cart-col-5') || unitCell;
+                // Sloupec s cenou za řádek (u NOAH cart-col-6, tučně)
+                const totalCell = row.querySelector('.cart-col-6') || row.querySelector('td.fw-b') || unitCell;
                 return {
                     key: row.getAttribute('data-keyname'),
                     href: link ? link.getAttribute('href') : '#',
