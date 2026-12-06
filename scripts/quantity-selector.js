@@ -8,9 +8,8 @@
         const containers = $('.quantity-discounts');
         if (!containers.length) return;
         
-        // Řádek "při N ks ušetříte X Kč" se zatím zobrazuje jen na testovací doméně.
-        // Po schválení stačí nastavit showTotalSaving natvrdo na true.
-        const showTotalSaving = ['noah.s3.upgates.shop'].indexOf(window.location.hostname) !== -1;
+        // Zobrazovat v boxech řádek "při N ks ušetříte X Kč"
+        const showTotalSaving = true;
         
         // Získat data z upgates
         function getPriceData() {
