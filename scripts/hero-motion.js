@@ -5,7 +5,7 @@
  * Efekt se přiřazuje podle názvu souboru obrázku (viz EFFECTS). Snímek bez
  * záznamu dostane jen pomalý zoom. Animuje se pouze transform a opacity,
  * vrstva nezachytává kliknutí a při "omezit pohyb" v systému se nespustí.
- * @version 1.0.0
+ * @version 1.0.1
  */
 (function () {
     'use strict';
@@ -15,7 +15,7 @@
     // klíč = část názvu souboru obrázku; x, y = bod v obrázku (0-1), kde efekt vzniká
     const EFFECTS = [
         { match: '1ay2qw1ay2qw1ay2', type: 'steam', x: 0.795, y: 0.335, size: 0.075 },
-        { match: 'zc1z90zc1z90zc1z', type: 'lights' },
+        { match: 'zc1z90zc1z90zc1z', type: 'lights', area: [0.38, 0.0, 0.78, 0.3] },
         { match: 'cza1f7cza1f7cza1', type: 'snow', mistY: 0.56 }
     ];
 
@@ -30,7 +30,7 @@
 .noah-hm{position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;overflow:hidden;pointer-events:none}
 .bnr-main .carousel-item:not(.active) .noah-hm *{animation-play-state:paused!important}
 .noah-hm-steam{position:absolute;transform:translate(-50%,-100%)}
-.noah-hm-steam i{position:absolute;left:0;bottom:0;width:100%;padding-top:120%;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,.75) 0%,rgba(255,255,255,.28) 38%,rgba(255,255,255,0) 68%);filter:blur(7px);opacity:0;animation:noahHmSteam 6s linear infinite}
+.noah-hm-steam i{position:absolute;left:0;bottom:0;width:100%;padding-top:120%;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,.5) 0%,rgba(255,255,255,.2) 40%,rgba(255,255,255,0) 68%);filter:blur(10px);opacity:0;animation:noahHmSteam 6s linear infinite}
 .noah-hm-light{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.95) 0%,rgba(255,214,140,.45) 40%,rgba(255,214,140,0) 70%);opacity:.08;animation:noahHmTwinkle 4s ease-in-out infinite}
 .noah-hm-flake{position:absolute;top:0;border-radius:50%;background:#fff;opacity:.75;animation:noahHmSnow 12s linear infinite}
 .noah-hm-mist{position:absolute;left:-10%;width:120%;height:22%;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 72%);filter:blur(10px);animation:noahHmMist 18s ease-in-out infinite alternate}
@@ -40,6 +40,7 @@
     const isSmall = () => window.innerWidth < 768;
     const sizes = {}; // url -> [w, h]
     const steamLayers = []; // přepočet polohy při změně velikosti
+    const pointLayers = [];
 
     function bgUrl(el) {
         const m = getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);
@@ -78,7 +79,7 @@
             p.style.animationDuration = rnd(5.5, 7.5).toFixed(2) + 's';
             p.style.animationDelay = (-i * 1.35).toFixed(2) + 's';
             p.style.setProperty('--dx', rnd(-22, 30).toFixed(0) + '%');
-            p.style.setProperty('--o', rnd(0.4, 0.6).toFixed(2));
+            p.style.setProperty('--o', rnd(0.28, 0.45).toFixed(2));
             el.appendChild(p);
         }
         layer.appendChild(el);
@@ -89,20 +90,40 @@
         });
     }
 
-    function addLights(layer) {
+    function addLights(layer, item, cfg, url) {
         const n = isSmall() ? 9 : 18;
+        const a = cfg.area || [0.02, 0.04, 0.96, 0.88];
+        const dots = [];
         for (let i = 0; i < n; i++) {
             const d = document.createElement('span');
             const size = rnd(8, 26);
             d.className = 'noah-hm-light';
             d.style.width = d.style.height = size.toFixed(0) + 'px';
-            d.style.left = rnd(2, 96).toFixed(1) + '%';
-            d.style.top = rnd(4, 88).toFixed(1) + '%';
+            d.dataset.ix = rnd(a[0], a[2]).toFixed(4);
+            d.dataset.iy = rnd(a[1], a[3]).toFixed(4);
             d.style.animationDuration = rnd(3, 6.5).toFixed(2) + 's';
             d.style.animationDelay = (-rnd(0, 6)).toFixed(2) + 's';
             d.style.setProperty('--o', rnd(0.45, 0.9).toFixed(2));
             layer.appendChild(d);
+            dots.push(d);
         }
+        imageSize(url, function (dim) {
+            const entry = { item: item, dots: dots, dim: dim };
+            pointLayers.push(entry);
+            placeDots(entry);
+        });
+    }
+
+    // světýlka drží místo v obrázku i při ořezu (cover)
+    function placeDots(entry) {
+        const W = entry.item.offsetWidth, H = entry.item.offsetHeight;
+        if (!W || !H) return;
+        const iw = entry.dim[0], ih = entry.dim[1];
+        const s = Math.max(W / iw, H / ih);
+        entry.dots.forEach(function (d) {
+            d.style.left = (d.dataset.ix * iw * s + (W - iw * s) / 2) + 'px';
+            d.style.top = (d.dataset.iy * ih * s + (H - ih * s) / 2) + 'px';
+        });
     }
 
     function addSnow(layer, item, cfg) {
@@ -140,7 +161,7 @@
             layer.setAttribute('aria-hidden', 'true');
             bg.insertAdjacentElement('afterend', layer);
             if (cfg.type === 'steam') addSteam(layer, item, cfg, url);
-            if (cfg.type === 'lights') addLights(layer);
+            if (cfg.type === 'lights') addLights(layer, item, cfg, url);
             if (cfg.type === 'snow') addSnow(layer, item, cfg);
         }
         return true;
@@ -165,7 +186,7 @@
         let timer;
         window.addEventListener('resize', function () {
             clearTimeout(timer);
-            timer = setTimeout(function () { steamLayers.forEach(place); }, 150);
+            timer = setTimeout(function () { steamLayers.forEach(place); pointLayers.forEach(placeDots); }, 150);
         });
     }
 
