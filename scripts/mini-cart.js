@@ -100,10 +100,8 @@
             let free = false;
             root.querySelectorAll('.order-alerts .alert, #snippet--cartAlertAjax .alert').forEach((a) => {
                 const t = a.textContent.replace(/\s+/g, ' ');
-                if (!/zdarma/i.test(t)) return;
-                const m = t.match(/(\d[\d\s ]*(?:[.,]\d+)?)\s*(Kč|€|EUR|CZK)/);
+                const m = t.match(/(?:ještě|ešte)\s+za\s+(\d[\d\s\u00a0]*(?:[.,]\d+)?)\s*(?:Kč|€|EUR|CZK)[^.]*doprav/i);
                 if (m) remaining = this.parseNumber(m[1]);
-                else free = true;
             });
             if (remaining === null && !free && (currency === 'Kč' || currency === 'CZK')) {
                 if (sum >= this.config.threshold) free = true;
