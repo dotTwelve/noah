@@ -269,7 +269,7 @@
                 const ship = this.el('div', 'noah-mc-ship' + (s.free ? ' is-free' : ''));
                 const label = this.el('div', 'noah-mc-ship-text');
                 if (s.free) {
-                    label.textContent = this.txt('Máte dopravu zdarma', 'Máte dopravu zadarmo');
+                    label.textContent = '✓ ' + this.txt('Máte dopravu zdarma', 'Máte dopravu zadarmo');
                 } else {
                     label.appendChild(document.createTextNode(this.txt('Do dopravy zdarma zbývá ', 'Do dopravy zadarmo zostáva ')));
                     label.appendChild(this.el('strong', '', this.format(s.remaining, s.currency)));
