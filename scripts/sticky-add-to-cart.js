@@ -4,7 +4,7 @@
  * jakmile původní tlačítko zmizí z obrazovky.
  * (c) 2026 NOAH Natural Products s.r.o.
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 (function() {
     'use strict';
@@ -22,11 +22,11 @@
 
         init() {
             const button = document.querySelector(this.config.buttonSelector);
-            if (!button || !('IntersectionObserver' in window)) return;
+            if (!button) return;
 
             this.addStyles();
             this.createBar();
-            this.observe(button);
+            this.watchScroll();
             this.watchChanges();
         },
 
@@ -99,17 +99,29 @@
                 priceEl ? priceEl.textContent.trim() : '';
         },
 
-        observe(button) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    // Zobrazit jen když je původní tlačítko odscrollované nahoru mimo obrazovku
-                    const scrolledPast = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-                    this.bar.classList.toggle('is-visible', scrolledPast);
-                    this.bar.setAttribute('aria-hidden', scrolledPast ? 'false' : 'true');
+        // Zobrazit lištu jen když je původní tlačítko odscrollované nahoru mimo obrazovku.
+        // Kontroluje se při scrollu (ne přes IntersectionObserver), aby to fungovalo
+        // i při rychlém skoku stránky, kdy tlačítko obrazovkou vůbec neprojde.
+        check() {
+            const button = document.querySelector(this.config.buttonSelector);
+            const scrolledPast = !!button && button.getBoundingClientRect().bottom < 0;
+            this.bar.classList.toggle('is-visible', scrolledPast);
+            this.bar.setAttribute('aria-hidden', scrolledPast ? 'false' : 'true');
+        },
+
+        watchScroll() {
+            let ticking = false;
+            const onChange = () => {
+                if (ticking) return;
+                ticking = true;
+                window.requestAnimationFrame(() => {
+                    ticking = false;
+                    this.check();
                 });
-            });
-            observer.observe(button);
-            this.observer = observer;
+            };
+            window.addEventListener('scroll', onChange, { passive: true });
+            window.addEventListener('resize', onChange);
+            this.check();
         },
 
         // Po AJAXu (např. změna varianty) se tlačítko i cena překreslí
@@ -119,11 +131,7 @@
             jQuery(document).ajaxComplete(function() {
                 setTimeout(function() {
                     self.updatePrice();
-                    const button = document.querySelector(self.config.buttonSelector);
-                    if (button && self.observer) {
-                        self.observer.disconnect();
-                        self.observer.observe(button);
-                    }
+                    self.check();
                 }, 80);
             });
         }
