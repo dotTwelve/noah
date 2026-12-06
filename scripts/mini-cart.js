@@ -22,6 +22,8 @@
 
         state: null,
         busy: false,
+        // Zvýší se při každé změně, starší načtení košíku se pak zahodí
+        generation: 0,
         loading: null,
 
         init() {
@@ -113,9 +115,11 @@
         load() {
             if (this.loading || this.busy) return this.loading;
             const cartUrl = this.cartUrl();
+            const gen = this.generation;
             this.loading = fetch(cartUrl, { credentials: 'same-origin' })
                 .then((r) => r.text())
                 .then((html) => {
+                    if (gen !== this.generation || this.busy) return;
                     const doc = new DOMParser().parseFromString(html, 'text/html');
                     this.state = this.parseCart(doc);
                     this.renderAll();
@@ -177,6 +181,7 @@
         change(key, qty) {
             if (this.busy) return;
             this.busy = true;
+            this.generation++;
             this.setBusy(key, true);
             const p = 'do=changeQuantity&product=' + encodeURIComponent(key + ';' + qty + ';') +
                 '&serialized=' + encodeURIComponent(qty + ';');
@@ -189,6 +194,7 @@
         remove(key) {
             if (this.busy) return;
             this.busy = true;
+            this.generation++;
             this.setBusy(key, true);
             this.request('do=deleteProduct&key=' + encodeURIComponent(key))
                 .then((json) => this.applyResponse(json))
