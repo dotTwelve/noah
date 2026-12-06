@@ -2,7 +2,7 @@
  * NOAH Scripts Loader
  * Hlavní loader pro všechny skripty e-shopu
  * 
- * @version 1.4.0
+ * @version 1.4.1
  */
 
 (function() {
@@ -67,21 +67,19 @@
                 name: 'free-shipping-bar',
                 file: 'scripts/free-shipping-bar.js',
                 enabled: true,
-                testOnly: true,
                 description: 'Lišta dopravy zdarma v košíku'
             },
             {
                 name: 'sticky-add-to-cart',
                 file: 'scripts/sticky-add-to-cart.js',
                 enabled: true,
-                testOnly: true,
                 description: 'Přilepené tlačítko Do košíku na mobilu'
             }
         ],
         // Skripty s testOnly: true se načtou jen na testovací doméně.
-        // Po schválení stačí testOnly odstranit a skript poběží i na ostrém webu.
+        // Nový skript nejdřív přidejte s testOnly: true, po schválení testOnly odstraňte.
         testHosts: ['noah.s3.upgates.shop'],
-        version: '1.4.0',
+        version: '1.4.1',
         debug: false
     };
     
