@@ -8,6 +8,10 @@
         const containers = $('.quantity-discounts');
         if (!containers.length) return;
         
+        // Řádek "při N ks ušetříte X Kč" se zatím zobrazuje jen na testovací doméně.
+        // Po schválení stačí nastavit showTotalSaving natvrdo na true.
+        const showTotalSaving = ['noah.s3.upgates.shop'].indexOf(window.location.hostname) !== -1;
+        
         // Získat data z upgates
         function getPriceData() {
             if (typeof upgates === 'undefined' || !upgates.product || !upgates.product.price) {
@@ -80,7 +84,14 @@
                         $box.append(`<span class="savings">-${savePercent}%</span>`);
                         $box.append(`<span class="quantity">${range} ${word}</span>`);
                         $box.append(`<span class="price">${formatPrice(discountedPrice)} ${priceData.symbol}/ks</span>`);
-                        //$box.append(`<span class="saved">ušetříte ${formatPrice(saved)} ${priceData.symbol}/ks</span>`);
+                        if (showTotalSaving) {
+                            // Úspora za celý nákup na spodní hranici pásma, zaokrouhlená dolů na celé jednotky měny
+                            const minQuantity = parseInt($box.data('quantity')) || 1;
+                            const totalSaved = Math.floor(saved * minQuantity + 0.0001);
+                            if (totalSaved > 0) {
+                                $box.append(`<span class="saved">při ${minQuantity} ks ušetříte ${totalSaved} ${priceData.symbol}</span>`);
+                            }
+                        }
                     } else {
                         // Základní box
                         $box.append(`<span class="quantity">${range} ${word}</span>`);

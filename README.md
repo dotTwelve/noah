@@ -29,6 +29,7 @@ noah/
     ├── product-slider.js         # Převod gridu produktů na slider
     ├── quantity-selector.js      # Výběr množství produktu
     ├── remove-hashbang-links.js  # Odstranění prázdných odkazů
+    ├── savings-badge.js          # Úspora v korunách u zlevněných produktů
     └── sticky-add-to-cart.js     # Přilepené tlačítko Do košíku na mobilu
 ```
 
