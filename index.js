@@ -90,7 +90,7 @@
             {
                 name: 'hero-motion',
                 file: 'scripts/hero-motion.js',
-                testOnly: true,
+                enabled: true,
                 description: 'Jemná animace hlavního banneru (zoom, pára, světýlka, sníh)'
             }
         ],
