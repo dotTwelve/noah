@@ -2,7 +2,7 @@
  * NOAH Scripts Loader
  * Hlavní loader pro všechny skripty e-shopu
  * 
- * @version 1.5.1
+ * @version 1.6.0
  */
 
 (function() {
@@ -80,12 +80,19 @@
                 file: 'scripts/savings-badge.js',
                 enabled: true,
                 description: 'Úspora v korunách u zlevněných produktů v seznamu'
+            },
+            {
+                name: 'reviews-block',
+                file: 'scripts/reviews-block.js',
+                enabled: true,
+                testOnly: true,
+                description: 'Blok recenzí z Firmy.cz na úvodní stránce'
             }
         ],
         // Skripty s testOnly: true se načtou jen na testovací doméně.
         // Nový skript nejdřív přidejte s testOnly: true, po schválení testOnly odstraňte.
         testHosts: ['noah.s3.upgates.shop'],
-        version: '1.5.1',
+        version: '1.6.0',
         debug: false
     };
     
