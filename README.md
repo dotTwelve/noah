@@ -23,11 +23,13 @@ noah/
     ├── article-slider.js         # Převod gridu článků na slider
     ├── favicon-theme.js          # Favicon s podporou light/dark theme
     ├── first-sentence.js         # Ořezání popisu produktu v seznamu
+    ├── free-shipping-bar.js      # Lišta dopravy zdarma v košíku
     ├── mobile-cart-value.js      # Zobrazení hodnoty košíku na mobilu
     ├── product-desc-separator.js # Rozdělení krátkého popisu produktu
     ├── product-slider.js         # Převod gridu produktů na slider
     ├── quantity-selector.js      # Výběr množství produktu
-    └── remove-hashbang-links.js  # Odstranění prázdných odkazů
+    ├── remove-hashbang-links.js  # Odstranění prázdných odkazů
+    └── sticky-add-to-cart.js     # Přilepené tlačítko Do košíku na mobilu
 ```
 
 ## Požadavky
