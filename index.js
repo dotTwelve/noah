@@ -2,7 +2,7 @@
  * NOAH Scripts Loader
  * Hlavní loader pro všechny skripty e-shopu
  * 
- * @version 1.7.0
+ * @version 1.7.1
  */
 
 (function() {
@@ -85,13 +85,11 @@
                 name: 'reviews-block',
                 file: 'scripts/reviews-block.js',
                 enabled: true,
-                testOnly: true,
                 description: 'Blok recenzí z Firmy.cz na úvodní stránce'
             },
             {
                 name: 'hero-motion',
                 file: 'scripts/hero-motion.js',
-                enabled: true,
                 testOnly: true,
                 description: 'Jemná animace hlavního banneru (zoom, pára, světýlka, sníh)'
             }
@@ -99,7 +97,7 @@
         // Skripty s testOnly: true se načtou jen na testovací doméně.
         // Nový skript nejdřív přidejte s testOnly: true, po schválení testOnly odstraňte.
         testHosts: ['noah.s3.upgates.shop'],
-        version: '1.7.0',
+        version: '1.7.1',
         debug: false
     };
     
