@@ -249,6 +249,7 @@
                 menu.appendChild(box);
             }
             menu.classList.add('noah-mc-on');
+            this.placeMobile(menu);
             box.innerHTML = '';
 
             // Hlavička
@@ -368,6 +369,24 @@
             box.appendChild(foot);
         },
 
+        // Na mobilu by menu vyjelo mimo obrazovku, proto ho roztáhneme na šířku displeje
+        placeMobile(menu) {
+            const props = ['position', 'top', 'left', 'right', 'width', 'transform', 'margin'];
+            if (window.innerWidth >= 1200) {
+                props.forEach((p) => menu.style.removeProperty(p));
+                return;
+            }
+            const toggle = menu.parentElement && menu.parentElement.querySelector('.dropdown-toggle');
+            const top = toggle ? toggle.getBoundingClientRect().bottom + 8 : 70;
+            menu.style.setProperty('position', 'fixed', 'important');
+            menu.style.setProperty('top', top + 'px', 'important');
+            menu.style.setProperty('left', '12px', 'important');
+            menu.style.setProperty('right', '12px', 'important');
+            menu.style.setProperty('width', 'auto', 'important');
+            menu.style.setProperty('transform', 'none', 'important');
+            menu.style.setProperty('margin', '0', 'important');
+        },
+
         addStyles() {
             if (document.getElementById('noah-mini-cart-styles')) return;
             const style = document.createElement('style');
@@ -416,8 +435,8 @@
                     background: #2e7d32; color: #fff !important; font-weight: 600; text-decoration: none !important; }
                 .noah-mc-go:hover { background: #256628; }
                 .noah-mc-empty { padding: 4px 16px 18px; color: #5b6b5e; }
-                @media (max-width: 575.98px) {
-                    .UserCart.noah-mc-on { min-width: 0; width: calc(100vw - 24px); }
+                @media (max-width: 1199.98px) {
+                    .UserCart.noah-mc-on { min-width: 0; max-height: calc(100vh - 90px) !important; }
                 }
             `;
             document.head.appendChild(style);
