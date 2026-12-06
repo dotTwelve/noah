@@ -2,7 +2,7 @@
  * NOAH Scripts Loader
  * Hlavní loader pro všechny skripty e-shopu
  * 
- * @version 1.7.1
+ * @version 1.8.0
  */
 
 (function() {
@@ -92,12 +92,19 @@
                 file: 'scripts/hero-motion.js',
                 enabled: true,
                 description: 'Jemná animace hlavního banneru (zoom, pára, světýlka, sníh)'
+            },
+            {
+                name: 'mini-cart',
+                file: 'scripts/mini-cart.js',
+                enabled: true,
+                testOnly: true,
+                description: 'Interaktivní košík v hlavičce (− / +, odebrání, doprava zdarma)'
             }
         ],
         // Skripty s testOnly: true se načtou jen na testovací doméně.
         // Nový skript nejdřív přidejte s testOnly: true, po schválení testOnly odstraňte.
         testHosts: ['noah.s3.upgates.shop'],
-        version: '1.7.1',
+        version: '1.8.0',
         debug: false
     };
     
