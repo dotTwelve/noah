@@ -8,7 +8,7 @@
  * s nepřepočítaným košíkem.
  * (c) 2026 NOAH Natural Products s.r.o.
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 (function() {
     'use strict';
@@ -58,7 +58,8 @@
                 html.noah-cart-busy #snippet--cartAjax #PointsRow { opacity: .35; }
                 html.noah-cart-busy #snippet--cartButtonsAjax a,
                 html.noah-cart-busy #snippet--cartButtonsAjax button { pointer-events: none; opacity: .6; }
-                #snippet--cartSummaryAjax { position: relative; }
+                html.noah-cart-sending #snippet--cartAjax .ui-spinner a,
+                html.noah-cart-sending #snippet--cartAjax a.DeleteProduct { pointer-events: none; }
                 .noah-cart-busy-label { display: none; }
                 html.noah-cart-busy .noah-cart-busy-label {
                     display: flex; align-items: center; gap: 8px; justify-content: center;
@@ -107,12 +108,15 @@
                         this.start();
                         this.lastTrigger = 0;
                     }
+                    // Během běžícího požadavku Upgates košík přepíše a další kliknutí by se ztratilo
+                    document.documentElement.classList.add('noah-cart-sending');
                     if (this.busy) {
                         this.requestSeen = true;
                         this.lastSend = Date.now();
                     }
                 });
                 window.jQuery(document).on('ajaxStop', () => {
+                    document.documentElement.classList.remove('noah-cart-sending');
                     if (!this.busy || !this.requestSeen) return;
                     // Kliknutí po odeslání posledního požadavku: Upgates pošle další přepočet
                     if (this.lastTrigger > this.lastSend) {
