@@ -16,8 +16,8 @@
             alertSelector: '.order-alerts .alert',
             // Hláška o dopravě zdarma se pozná podle textu
             textPattern: /dopravu\s+zdarma/i,
-            // Potvrzení "Máte dopravu zdarma" zatím jen na testovací doméně, po schválení dát true
-            showReached: window.location.hostname === 'noah.s3.upgates.shop'
+            // Potvrzení "Máte dopravu zdarma" po dosažení hranice (false = vypnout)
+            showReached: true
         },
 
         init() {
