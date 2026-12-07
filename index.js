@@ -2,7 +2,7 @@
  * NOAH Scripts Loader
  * Hlavní loader pro všechny skripty e-shopu
  * 
- * @version 1.9.0
+ * @version 1.9.1
  */
 
 (function() {
@@ -103,14 +103,13 @@
                 name: 'cart-busy',
                 file: 'scripts/cart-busy.js',
                 enabled: true,
-                testOnly: true,
                 description: 'Košík: viditelné přepočítávání po změně'
             }
         ],
         // Skripty s testOnly: true se načtou jen na testovací doméně.
         // Nový skript nejdřív přidejte s testOnly: true, po schválení testOnly odstraňte.
         testHosts: ['noah.s3.upgates.shop'],
-        version: '1.9.0',
+        version: '1.9.1',
         debug: false
     };
     
