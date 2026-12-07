@@ -4,7 +4,7 @@
  * ukazatel, kolik zbývá do dopravy zdarma.
  * (c) 2026 NOAH Natural Products s.r.o.
  *
- * @version 1.1.0
+ * @version 1.1.1
  */
 (function() {
     'use strict';
@@ -137,6 +137,16 @@
                     setTimeout(function() { self.render(); }, 80);
                 });
             }
+            // Kupón a některé další akce Upgates posílá bez jQuery: sledujeme i přímé XHR
+            const origOpen = XMLHttpRequest.prototype.open;
+            XMLHttpRequest.prototype.open = function(method, url) {
+                if (/[?&]do=/.test(String(url))) {
+                    this.addEventListener('loadend', function() {
+                        setTimeout(function() { self.render(); }, 80);
+                    });
+                }
+                return origOpen.apply(this, arguments);
+            };
         }
     };
 

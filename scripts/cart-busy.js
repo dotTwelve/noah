@@ -8,7 +8,7 @@
  * s nepřepočítaným košíkem.
  * (c) 2026 NOAH Natural Products s.r.o.
  *
- * @version 1.0.1
+ * @version 1.1.0
  */
 (function() {
     'use strict';
@@ -23,6 +23,7 @@
                 '#snippet--cartAjax .ui-spinner-up',
                 '#snippet--cartAjax .ui-spinner-down',
                 '#snippet--cartAjax a.DeleteProduct',
+                '#snippet--cartAjax a.DeleteVoucher',
                 '#VoucherRow button', '#VoucherRow input[type=submit]',
                 '#PointsRow button', '#PointsRow input[type=submit]'
             ].join(','),
@@ -97,38 +98,62 @@
             }, true);
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' && e.target && e.target.matches &&
-                    e.target.matches('#snippet--cartAjax input.QuantityObject')) this.start();
+                    e.target.matches('#snippet--cartAjax input.QuantityObject, #snippet--cartAjax input.VoucherCode')) this.start();
             }, true);
 
-            if (window.jQuery) {
-                window.jQuery(document).on('ajaxSend', (e, xhr, opts) => {
-                    const url = (opts && opts.url) || '';
-                    // Přepočet spuštěný jinak (např. odeslání kupónu Enterem) také ukážeme
-                    if (!this.busy && /do=(changeQuantity|deleteProduct)/.test(url)) {
-                        this.start();
-                        this.lastTrigger = 0;
-                    }
-                    // Během běžícího požadavku Upgates košík přepíše a další kliknutí by se ztratilo
-                    document.documentElement.classList.add('noah-cart-sending');
-                    if (this.busy) {
-                        this.requestSeen = true;
-                        this.lastSend = Date.now();
-                    }
-                });
-                window.jQuery(document).on('ajaxStop', () => {
-                    document.documentElement.classList.remove('noah-cart-sending');
-                    if (!this.busy || !this.requestSeen) return;
-                    // Kliknutí po odeslání posledního požadavku: Upgates pošle další přepočet
-                    if (this.lastTrigger > this.lastSend) {
-                        this.requestSeen = false;
-                        this.timers.push(setTimeout(() => {
-                            if (!this.requestSeen) this.stop();
-                        }, this.config.waitForRequest));
-                        return;
-                    }
-                    this.stop();
-                });
+            // Upgates posílá přepočty přes XMLHttpRequest (množství přes jQuery, kupón bez něj),
+            // proto sledujeme přímo XHR požadavky na košík: /cart?do=..., /shipment?do=... apod.
+            const self = this;
+            let inflight = 0;
+            const proto = XMLHttpRequest.prototype;
+            const origOpen = proto.open;
+            const origSend = proto.send;
+            proto.open = function(method, url) {
+                this._noahCart = /[?&]do=/.test(String(url));
+                this._noahUrl = String(url);
+                return origOpen.apply(this, arguments);
+            };
+            proto.send = function() {
+                if (this._noahCart) {
+                    inflight++;
+                    self.onRequestStart(this._noahUrl);
+                    this.addEventListener('loadend', () => {
+                        inflight = Math.max(0, inflight - 1);
+                        // Upgates vymění HTML až v obsluze odpovědi, proto chvilku počkáme
+                        if (inflight === 0) setTimeout(() => { if (inflight === 0) self.onRequestsDone(); }, 60);
+                    });
+                }
+                return origSend.apply(this, arguments);
+            };
+        },
+
+        onRequestStart(url) {
+            // Přepočet spuštěný jinak (např. kupón Enterem) také ukážeme
+            if (!this.busy && /do=(changeQuantity|deleteProduct|findVoucher|deleteVoucher|[a-zA-Z]*[Vv]oucher|[a-zA-Z]*[Pp]oints)/.test(url)) {
+                this.start();
+                this.lastTrigger = 0;
             }
+            // Během běžícího požadavku Upgates košík přepíše a další kliknutí by se ztratilo
+            document.documentElement.classList.add('noah-cart-sending');
+            if (this.busy) {
+                this.requestSeen = true;
+                this.lastSend = Date.now();
+            }
+        },
+
+        onRequestsDone() {
+            document.documentElement.classList.remove('noah-cart-sending');
+            document.dispatchEvent(new CustomEvent('noah:cart-updated'));
+            if (!this.busy || !this.requestSeen) return;
+            // Kliknutí po odeslání posledního požadavku: Upgates pošle další přepočet
+            if (this.lastTrigger > this.lastSend) {
+                this.requestSeen = false;
+                this.timers.push(setTimeout(() => {
+                    if (!this.requestSeen) this.stop();
+                }, this.config.waitForRequest));
+                return;
+            }
+            this.stop();
         },
 
         lastTrigger: 0,
