@@ -17,8 +17,6 @@
         config: {
             // Jak dlouho čekat na start přepočtu, než stav zrušíme (Upgates čeká ~1,5 s)
             waitForRequest: 4000,
-            // Prodleva Upgates mezi kliknutím a odesláním přepočtu (s rezervou)
-            debounce: 1800,
             // Pojistka: stav se vždy zruší nejpozději po této době
             maxBusy: 15000,
             triggers: [
@@ -109,17 +107,19 @@
                         this.start();
                         this.lastTrigger = 0;
                     }
-                    if (this.busy) this.requestSeen = true;
+                    if (this.busy) {
+                        this.requestSeen = true;
+                        this.lastSend = Date.now();
+                    }
                 });
                 window.jQuery(document).on('ajaxStop', () => {
                     if (!this.busy || !this.requestSeen) return;
-                    // Další kliknutí během přepočtu: Upgates pošle nový požadavek ~1,5 s po něm
-                    const sinceLast = Date.now() - this.lastTrigger;
-                    if (sinceLast < this.config.debounce) {
+                    // Kliknutí po odeslání posledního požadavku: Upgates pošle další přepočet
+                    if (this.lastTrigger > this.lastSend) {
                         this.requestSeen = false;
                         this.timers.push(setTimeout(() => {
                             if (!this.requestSeen) this.stop();
-                        }, this.config.debounce - sinceLast + 1500));
+                        }, this.config.waitForRequest));
                         return;
                     }
                     this.stop();
@@ -128,6 +128,7 @@
         },
 
         lastTrigger: 0,
+        lastSend: 0,
 
         start(waitForRequest) {
             this.clearTimers();
