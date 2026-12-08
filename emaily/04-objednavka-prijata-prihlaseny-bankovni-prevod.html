@@ -1,0 +1,181 @@
+<div style="width:100%;background-color:#f6f1e8;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f6f1e8;">
+<tbody>
+<tr>
+<td align="center" style="padding:32px 12px;">
+<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;">
+<tbody>
+<tr>
+<td style="padding:0 8px 20px 8px;">
+<table role="presentation" cellspacing="0" cellpadding="0" border="0">
+<tbody>
+<tr>
+<td valign="middle" style="width:44px;"><a href="{$domain}" style="text-decoration:none;"><img src="https://noah.s3.cdn-upgates.com/q/q68bbf83e3ec9a-email-logo-green-bg.png" width="44" height="44" alt="NOAH" style="display:block;border-radius:22px;"></a></td>
+<td valign="middle" style="padding-left:12px;font-family:'Playfair Display', Georgia, 'Times New Roman', serif;font-size:20px;font-weight:600;color:#051a11;">NOAH®</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="background-color:#ffffff;border:1px solid #e6dece;border-radius:14px;padding:32px 28px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+<tbody>
+<tr>
+<td style="padding-bottom:24px;">
+<h1 style="margin:0;font-family:'Playfair Display', Georgia, 'Times New Roman', serif;font-size:28px;line-height:1.2;font-weight:600;color:#051a11;">Děkujeme za objednávku</h1><p style="margin:8px 0 0 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#6b5f55;">Číslo objednávky: <strong style="color:#051a11;">{$order_number}</strong></p>
+</td>
+</tr>
+<tr>
+<td style="padding-bottom:24px;">
+<p style="margin:0 0 16px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.6;color:#2b211c;">Objednávku jsme přijali {$order_creation_date} v {$order_creation_time}.</p><p style="margin:0 0 16px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.6;color:#2b211c;">Zvolili jste platbu převodem. Jakmile platbu obdržíme, objednávku zabalíme a odešleme.</p><p style="margin:0 0 20px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.6;color:#2b211c;">V příloze najdete potvrzení objednávky v PDF. Ceny jsou včetně DPH.</p><table role="presentation" cellspacing="0" cellpadding="0" border="0">
+<tbody>
+<tr>
+<td style="background-color:#2e7d32;border-radius:999px;"><a href="{$domain}/customer" style="display:inline-block;padding:13px 28px;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:999px;">Moje objednávky</a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding-bottom:24px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f6f1e8;border-radius:12px;">
+<tbody>
+<tr>
+<td style="padding:18px 20px;">
+<h2 style="margin:0 0 12px 0;font-family:'Playfair Display', Georgia, 'Times New Roman', serif;font-size:19px;line-height:1.3;font-weight:600;color:#051a11;">Údaje pro platbu převodem</h2><table role="presentation" cellspacing="0" cellpadding="0" border="0">
+<tbody>
+<tr>
+<td style="padding:4px 12px 4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;color:#6b5f55;white-space:nowrap;">Částka</td>
+<td style="padding:4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#2b211c;">{$order_total}</td>
+</tr>
+<tr>
+<td style="padding:4px 12px 4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;color:#6b5f55;white-space:nowrap;">Číslo účtu</td>
+<td style="padding:4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#2b211c;">{$shop_bank_account} / {$shop_bank_symbol}</td>
+</tr>
+<tr>
+<td style="padding:4px 12px 4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;color:#6b5f55;white-space:nowrap;">Variabilní symbol</td>
+<td style="padding:4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#2b211c;">{$order_variable_symbol}</td>
+</tr>
+<tr n:if="$shop_bank_specific_symbol">
+<td style="padding:4px 12px 4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;color:#6b5f55;white-space:nowrap;">Specifický symbol</td>
+<td style="padding:4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#2b211c;">{$shop_bank_specific_symbol}</td>
+</tr>
+<tr n:if="$shop_iban">
+<td style="padding:4px 12px 4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;color:#6b5f55;white-space:nowrap;">IBAN</td>
+<td style="padding:4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#2b211c;">{$shop_iban}</td>
+</tr>
+<tr n:if="$shop_swift">
+<td style="padding:4px 12px 4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;color:#6b5f55;white-space:nowrap;">SWIFT</td>
+<td style="padding:4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#2b211c;">{$shop_swift}</td>
+</tr>
+</tbody>
+</table><div n:if="$order_payment_qrcode" style="padding-top:14px;">{!$order_payment_qrcode}<p style="margin:6px 0 0 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:12px;color:#6b5f55;">QR platba pro bankovní aplikaci</p></div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding-bottom:24px;">
+<h2 style="margin:0 0 12px 0;font-family:'Playfair Display', Georgia, 'Times New Roman', serif;font-size:19px;line-height:1.3;font-weight:600;color:#051a11;">Položky objednávky</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+<tbody>
+<tr n:foreach="$order_products as $product" valign="middle">
+<td style="border-bottom:1px solid #e6dece;padding:12px 12px 12px 0;width:60px;">{if $product['image']}<img src="{$product['image']}" width="56" alt="" style="display:block;border-radius:8px;background-color:#f6f1e8;">{/if}</td>
+<td style="border-bottom:1px solid #e6dece;padding:12px 12px 12px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.4;color:#2b211c;"><strong style="font-weight:600;"><span style="white-space:nowrap;color:#6b5f55;">{$product['quantity']} {$product['unit']} ×</span> <a href="{!$product['url']}" style="color:#051a11;text-decoration:none;" n:tag-if="$product['url']">{$product['title']}</a></strong>{if $product['code']}<span style="display:block;font-size:12px;color:#6b5f55;">Kód: {$product['code']}</span>{/if}{if $product['availability']}<span style="display:block;font-size:12px;color:#6b5f55;">Dostupnost: {$product['availability']}</span>{/if}{foreach $product['options'] as $name => $value}<span style="display:block;font-size:12px;color:#6b5f55;">{$name}: {$value}</span>{/foreach}{if $product['configurations']}<span style="display:block;font-size:12px;color:#6b5f55;">{!$product['configurations']}</span>{/if}</td>
+<td style="border-bottom:1px solid #e6dece;padding:12px 0;text-align:right;white-space:nowrap;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#2b211c;">{$product['price']}</td>
+</tr>
+<tr n:if="$order_voucher" valign="middle">
+<td colspan="2" style="border-bottom:1px solid #e6dece;padding:12px 12px 12px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#b5502f;">Slevový kupón<span style="display:block;margin-top:2px;font-size:12px;font-weight:400;color:#6b5f55;">Kód: {$order_voucher['code']} {if $order_voucher['type'] == 'percent'}({$order_voucher['discount']}%){/if}</span></td>
+<td style="border-bottom:1px solid #e6dece;padding:12px 0;text-align:right;white-space:nowrap;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#b5502f;">{$order_voucher['price']}</td>
+</tr>
+<tr n:if="$order_quantity_discount" valign="middle">
+<td colspan="2" style="border-bottom:1px solid #e6dece;padding:12px 12px 12px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#b5502f;">Množstevní sleva<span style="display:block;margin-top:2px;font-size:12px;font-weight:400;color:#6b5f55;">{if $order_quantity_discount['type'] == 'percent'}{$order_quantity_discount['discount']}%{/if}</span></td>
+<td style="border-bottom:1px solid #e6dece;padding:12px 0;text-align:right;white-space:nowrap;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#b5502f;">{$order_quantity_discount['price']}</td>
+</tr>
+<tr n:if="$order_loyalty_points" valign="middle">
+<td colspan="2" style="border-bottom:1px solid #e6dece;padding:12px 12px 12px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#b5502f;">Věrnostní body<span style="display:block;margin-top:2px;font-size:12px;font-weight:400;color:#6b5f55;">Odečteno bodů: {$order_loyalty_points['points']}</span></td>
+<td style="border-bottom:1px solid #e6dece;padding:12px 0;text-align:right;white-space:nowrap;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#b5502f;">{$order_loyalty_points['price']}</td>
+</tr>
+<tr n:if="$order_shipment_row" valign="middle">
+<td colspan="2" style="border-bottom:1px solid #e6dece;padding:12px 12px 12px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#2b211c;">Doprava<span style="display:block;margin-top:2px;font-size:12px;font-weight:400;color:#6b5f55;">{$order_shipment_row['name']}{if $order_shipment_row['affiliate_name']} - {$order_shipment_row['affiliate_name']}{/if}</span></td>
+<td style="border-bottom:1px solid #e6dece;padding:12px 0;text-align:right;white-space:nowrap;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#2b211c;">{$order_shipment_row['price']}</td>
+</tr>
+<tr n:if="$order_payment_row" valign="middle">
+<td colspan="2" style="border-bottom:1px solid #e6dece;padding:12px 12px 12px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#2b211c;">Platba<span style="display:block;margin-top:2px;font-size:12px;font-weight:400;color:#6b5f55;">{$order_payment_row['name']}</span></td>
+<td style="border-bottom:1px solid #e6dece;padding:12px 0;text-align:right;white-space:nowrap;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#2b211c;">{$order_payment_row['price']}</td>
+</tr>
+<tr n:if="$order_total_rest" valign="middle">
+<td colspan="2" style="border-bottom:1px solid #e6dece;padding:12px 12px 12px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;font-weight:600;color:#6b5f55;">Zaokrouhlení</td>
+<td style="border-bottom:1px solid #e6dece;padding:12px 0;text-align:right;white-space:nowrap;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#6b5f55;">{$order_total_rest}</td>
+</tr>
+<tr valign="middle">
+<td colspan="2" style="padding:16px 12px 0 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;color:#051a11;">Celkem s DPH</td>
+<td style="padding:16px 0 0 0;text-align:right;white-space:nowrap;font-family:'Playfair Display', Georgia, 'Times New Roman', serif;font-size:24px;font-weight:600;color:#051a11;">{$order_total}</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr n:if="$invoice_address || $postal_address">
+<td style="padding-bottom:24px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f6f1e8;border-radius:12px;">
+<tbody>
+<tr>
+<td style="padding:18px 20px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+<tbody>
+<tr n:if="$invoice_address" valign="top">
+<td style="padding:6px 0;">
+<p style="margin:0 0 4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b5f55;">Fakturační adresa</p>
+<p style="margin:0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.6;color:#2b211c;">{!$invoice_address}</p>
+</td>
+</tr>
+<tr n:if="$postal_address" valign="top">
+<td style="padding:6px 0;">
+<p style="margin:0 0 4px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b5f55;">Doručovací adresa</p>
+<p style="margin:0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.6;color:#2b211c;">{!$postal_address}</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr n:if="$order_links">
+<td style="padding-bottom:24px;">
+<h2 style="margin:0 0 12px 0;font-family:'Playfair Display', Georgia, 'Times New Roman', serif;font-size:19px;line-height:1.3;font-weight:600;color:#051a11;">Užitečné odkazy</h2>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+<tbody>
+<tr n:foreach="$order_links as $link">
+<td style="padding:3px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;"><a href="{$link['url']}" style="color:#2e7d32;text-decoration:underline;">{$link['name']}</a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e6dece;padding-top:20px;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.6;color:#6b5f55;">Potřebujete poradit? Napište na <a href="mailto:zdravi@noah.fit" style="color:#2e7d32;text-decoration:underline;">zdravi@noah.fit</a> nebo zavolejte na <a href="tel:+420778412121" style="color:#2e7d32;text-decoration:none;white-space:nowrap;">+420 778 412 121</a>.</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding:20px 8px 0 8px;text-align:center;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:12px;line-height:1.6;color:#6b5f55;">
+<span style="font-family:'Playfair Display', Georgia, 'Times New Roman', serif;font-size:15px;font-weight:600;color:#051a11;">NOAH® Pro zdraví, každý den.</span><br>
+Rostlinné extrakty v prášku a vlastní bylinné a ovocné tinktury z České Lípy.<br>
+NOAH® Natural Products s.r.o. · <a href="{$domain}" style="color:#6b5f55;text-decoration:underline;">www.noah.fit</a>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>

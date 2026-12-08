@@ -1,0 +1,66 @@
+<div style="width:100%;background-color:#f6f1e8;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f6f1e8;">
+<tbody>
+<tr>
+<td align="center" style="padding:32px 12px;">
+<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;">
+<tbody>
+<tr>
+<td style="padding:0 8px 20px 8px;">
+<table role="presentation" cellspacing="0" cellpadding="0" border="0">
+<tbody>
+<tr>
+<td valign="middle" style="width:44px;"><a href="https://www.noah.fit" style="text-decoration:none;"><img src="https://noah.s3.cdn-upgates.com/q/q68bbf83e3ec9a-email-logo-green-bg.png" width="44" height="44" alt="NOAH" style="display:block;border-radius:22px;"></a></td>
+<td valign="middle" style="padding-left:12px;font-family:'Playfair Display', Georgia, 'Times New Roman', serif;font-size:20px;font-weight:600;color:#051a11;">NOAH®</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="background-color:#ffffff;border:1px solid #e6dece;border-radius:14px;padding:32px 28px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+<tbody>
+<tr>
+<td style="padding-bottom:24px;">
+<h1 style="margin:0;font-family:'Playfair Display', Georgia, 'Times New Roman', serif;font-size:28px;line-height:1.2;font-weight:600;color:#051a11;">Jak jste spokojeni?</h1><p style="margin:8px 0 0 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.5;color:#6b5f55;">Ohodnoťte prosím zakoupené produkty</p>
+</td>
+</tr>
+<tr>
+<td style="padding-bottom:24px;">
+<p style="margin:0 0 16px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.6;color:#2b211c;">Dobrý den,</p><p style="margin:0 0 0px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.6;color:#2b211c;">děkujeme za nákup. Budeme rádi, když produkty ohodnotíte. Stačí kliknout na počet hvězdiček. Pomůžete tím nám i dalším zákazníkům při výběru.</p>
+</td>
+</tr>
+<tr>
+<td style="padding-bottom:24px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+<tbody>
+<tr n:foreach="$order_products as $product" valign="middle">
+<td style="border-bottom:1px solid #e6dece;padding:12px 12px 12px 0;width:60px;">{if $product['image']}<img src="{$product['image']}" width="56" alt="" style="display:block;border-radius:8px;">{/if}</td>
+<td style="border-bottom:1px solid #e6dece;padding:12px 0;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.4;"><a href="{$product['review_link']}" style="color:#051a11;text-decoration:none;font-weight:600;">{$product['title']}</a><div style="padding-top:6px;white-space:nowrap;"><a href="{$product['review_link']|rate:1}" style="text-decoration:none;"><img src="https://files.upgates.com/graphics/system_email/star.png" alt="1 z 5" title="1 z 5" width="24" height="24" style="display:inline-block;border:0;"></a><a href="{$product['review_link']|rate:2}" style="text-decoration:none;"><img src="https://files.upgates.com/graphics/system_email/star.png" alt="2 z 5" title="2 z 5" width="24" height="24" style="display:inline-block;border:0;"></a><a href="{$product['review_link']|rate:3}" style="text-decoration:none;"><img src="https://files.upgates.com/graphics/system_email/star.png" alt="3 z 5" title="3 z 5" width="24" height="24" style="display:inline-block;border:0;"></a><a href="{$product['review_link']|rate:4}" style="text-decoration:none;"><img src="https://files.upgates.com/graphics/system_email/star.png" alt="4 z 5" title="4 z 5" width="24" height="24" style="display:inline-block;border:0;"></a><a href="{$product['review_link']|rate:5}" style="text-decoration:none;"><img src="https://files.upgates.com/graphics/system_email/star.png" alt="5 z 5" title="5 z 5" width="24" height="24" style="display:inline-block;border:0;"></a></div></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="border-top:1px solid #e6dece;padding-top:20px;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.6;color:#6b5f55;">Potřebujete poradit? Napište na <a href="mailto:zdravi@noah.fit" style="color:#2e7d32;text-decoration:underline;">zdravi@noah.fit</a> nebo zavolejte na <a href="tel:+420778412121" style="color:#2e7d32;text-decoration:none;white-space:nowrap;">+420 778 412 121</a>.</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding:20px 8px 0 8px;text-align:center;font-family:Roboto, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:12px;line-height:1.6;color:#6b5f55;">
+<span style="font-family:'Playfair Display', Georgia, 'Times New Roman', serif;font-size:15px;font-weight:600;color:#051a11;">NOAH® Pro zdraví, každý den.</span><br>
+Rostlinné extrakty v prášku a vlastní bylinné a ovocné tinktury z České Lípy.<br>
+NOAH® Natural Products s.r.o. · <a href="https://www.noah.fit" style="color:#6b5f55;text-decoration:underline;">www.noah.fit</a><br>Nechcete už hodnotit nakoupené produkty? <a href="{$order_products_review_unsubscribe_link}" style="color:#6b5f55;text-decoration:underline;">Odhlásit se</a>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
