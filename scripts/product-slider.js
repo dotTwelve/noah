@@ -2,7 +2,7 @@
  * Product Slider for NOAH Natural Products
  * Převádí grid produktů na interaktivní slider pomocí Swiper.js
  * 
- * @version 4.2.1 - Konfigurovatelné breakpointy + CSS úpravy
+ * @version 4.2.2 - Konfigurovatelné breakpointy + CSS úpravy
  * @requires jQuery 3.4.1+
  * @requires Swiper 11+
  */
@@ -301,6 +301,18 @@
             $container.addClass('slider-active');
             $grid.addClass('swiper swiper-initialized carousel');
             
+            // Šablona umí produkty sama rozdělit do obalů .carousel-item. Swiper potřebuje
+            // .swiper-wrapper přímo pod gridem, jinak nenajde žádné snímky a šipky neposouvají.
+            // Zatím jen na testovací doméně, na ostrý web po schválení.
+            if (window.location.hostname === 'noah.s3.upgates.shop') {
+                const $themeSlides = $grid.children('.carousel-item');
+                if ($themeSlides.length > 0) {
+                    $items.appendTo($grid);
+                    $themeSlides.remove();
+                    $container.find('.carousel-navs').remove();
+                }
+            }
+
             // Přidej třídu každému produktu
             $items.addClass('swiper-slide');
             
