@@ -2,7 +2,7 @@
  * NOAH Scripts Loader
  * Hlavní loader pro všechny skripty e-shopu
  * 
- * @version 1.10.0
+ * @version 1.10.1
  */
 
 (function() {
@@ -117,7 +117,7 @@
         // Skripty s testOnly: true se načtou jen na testovací doméně.
         // Nový skript nejdřív přidejte s testOnly: true, po schválení testOnly odstraňte.
         testHosts: ['noah.s3.upgates.shop'],
-        version: '1.10.0',
+        version: '1.10.1',
         debug: false
     };
     

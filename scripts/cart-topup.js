@@ -5,7 +5,7 @@
  * s přidáním do košíku na jedno kliknutí.
  * (c) 2026 NOAH Natural Products s.r.o.
  *
- * @version 1.0.0
+ * @version 1.1.0
  */
 (function() {
     'use strict';
@@ -19,8 +19,12 @@
         },
 
         init() {
-            if (!document.querySelector('.order-alerts')) return;
-            if (!document.querySelector('.cart-row-product')) return;
+            const holder = document.querySelector('.order-alerts');
+            if (!holder) return;
+            if (!document.querySelector('.cart-row-product')) {
+                holder.classList.add('noah-topup-ready');
+                return;
+            }
             this.addStyles();
             this.render();
             this.watchChanges();
@@ -31,22 +35,28 @@
             const style = document.createElement('style');
             style.id = 'noah-cart-topup-styles';
             style.textContent = `
-                .noah-topup { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e6dece; }
-                .noah-topup-title { margin: 0 0 8px !important; font-size: .8125rem; font-weight: 400; color: #5f6b5c; }
+                .noah-topup { order: -1; box-sizing: border-box; height: 96px; padding: 10px 14px; overflow: hidden;
+                    background: #fff; border: 1px solid #e6dece; border-radius: 12px; }
+                .noah-topup-title { margin: 0 0 6px !important; font-size: .8125rem; line-height: 18px;
+                    font-weight: 400; color: #5f6b5c; }
                 .noah-topup-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-                .noah-topup-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px;
-                    background: #fbf8f3; border: 1px solid #e6dece; border-radius: 12px; min-width: 0; }
-                .noah-topup-item img { flex: none; width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
-                .noah-topup-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+                .noah-topup-item { display: flex; align-items: center; gap: 10px; height: 50px; box-sizing: border-box;
+                    padding: 4px 10px; background: #fbf8f3; border: 1px solid #e6dece; border-radius: 12px; min-width: 0; }
+                .noah-topup-item img { flex: none; width: 38px; height: 38px; object-fit: cover; border-radius: 8px; }
+                .noah-topup-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
                 .noah-topup-name { font-size: .8125rem; font-weight: 600; color: #051a11 !important;
-                    text-decoration: none !important; overflow: hidden; display: -webkit-box;
-                    -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+                    text-decoration: none !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
                 .noah-topup-price { font-size: .8125rem; color: #5f6b5c; }
                 .noah-topup-add { flex: none; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer;
                     background: #2e7d32; color: #fff; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
                 .noah-topup-add:hover { background: #256628; }
                 .noah-topup-add[disabled] { opacity: .6; cursor: default; }
-                @media (max-width: 991.98px) { .noah-topup-list { grid-template-columns: 1fr; } }
+                @media (max-width: 991.98px) {
+                    .noah-topup-list { display: flex; overflow-x: auto; scroll-snap-type: x proximity;
+                        scrollbar-width: none; margin: 0 -14px; padding: 0 14px; }
+                    .noah-topup-list::-webkit-scrollbar { display: none; }
+                    .noah-topup-item { flex: 0 0 78%; scroll-snap-align: start; }
+                }
             `;
             document.head.appendChild(style);
         },
@@ -110,11 +120,21 @@
         },
 
         render() {
+            // Místo pro nabídku drží předem CSS (skeleton), třída ho po vyhodnocení uvolní
+            const holder = document.querySelector('.order-alerts');
             const alert = this.findAlert();
-            if (!alert) return;
-            if (alert.querySelector('.noah-topup')) return;
+            if (!alert) {
+                document.querySelectorAll('.noah-topup').forEach((el) => { el.remove(); });
+                if (holder) holder.classList.add('noah-topup-ready');
+                return;
+            }
+            if (holder) holder.classList.add('noah-topup-ready');
             const p = alert.querySelector('p') || alert;
             const remaining = this.parsePrice(p.textContent);
+            const old = holder ? holder.querySelector('.noah-topup') : null;
+            // Stejná chybějící částka = nabídka už sedí, nic nepřekreslujeme
+            if (old && old.getAttribute('data-remaining') === String(remaining)) return;
+            if (old) old.remove();
             if (remaining === null || remaining <= 0) return;
             const items = this.candidates(remaining);
             if (!items.length) return;
@@ -122,6 +142,7 @@
             const sk = document.documentElement.lang === 'sk';
             const box = document.createElement('div');
             box.className = 'noah-topup';
+            box.setAttribute('data-remaining', String(remaining));
             const title = document.createElement('p');
             title.className = 'noah-topup-title';
             title.textContent = sk ? 'Pridajte jedným kliknutím:' : 'Přidejte jedním kliknutím:';
@@ -160,7 +181,7 @@
                 listEl.appendChild(row);
             });
             box.appendChild(listEl);
-            alert.appendChild(box);
+            alert.parentNode.insertBefore(box, alert.nextSibling);
         },
 
         // Přidání přes původní tlačítko šablony; po dokončení se košík načte znovu
