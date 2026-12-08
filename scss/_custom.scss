@@ -1,0 +1,1127 @@
+/**************** custom ****************/
+
+//
+// Pozor! Po přechodu na novější verzi grafiky modulu Designer se tento kód smaže.
+// Záloha: Editor kódu → Poznámky (notes.txt) a projektové soubory NOAH.
+//
+// OBSAH
+//  1. Proměnné
+//  2. Úvodní texty kategorií a stránek (.hero-*)
+//  3. Banner na úvodní stránce (.hero-slider, #banner1)
+//  4. Obsahové bloky v textech (tip / info / warning, details, seznamy, štítky, obrázek + text)
+//  5. Detail produktu (popis, množstevní slevy, ceny)
+//  6. Drobnosti (cookie lišta, karty produktů, mobil)
+//  7. Kategorie: kompaktní hlavička (2026-12)
+//  8. DESIGN 2026-12 (karty, košík, úvod, hlavička, články)
+//
+// Vyčištěno 2026-12-08: odstraněn kód, který na webu nic neovlivňoval
+// (ověřeno proti všem produktům, článkům a stránkám), a zakomentované zbytky.
+//
+
+// ===== 1. Proměnné =====
+$noah-black: #000000;
+$noah-dark-green: #051a11;
+$noah-light-green: #e6dece;
+$noah-green: #2e7d32;
+$noah-gray: #757575;
+$noah-cta: #2e7d32;
+
+$mobile: 480px;
+$tablet: 768px;
+
+// ===== 2. Úvodní texty kategorií a stránek (.hero-*) =====
+.hero-main-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, $noah-green, $noah-dark-green);
+  padding: 6px 12px;
+  border-radius: 32px;
+  margin-bottom: 12px;
+  animation: glow 2s ease-in-out infinite;
+
+  @media (min-width: 577px) {
+    gap: 8px;
+    padding: 10px 20px;
+    margin-bottom: 24px;
+  }
+
+  .badge-icon {
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .badge-text {
+    color: white;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(46, 125, 50, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(46, 125, 50, 0.5); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-container {
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-content {
+  animation: slideUp 0.8s ease-out;
+  text-align: left;
+}
+
+.hero-intro {
+  color: $noah-gray;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  animation: slideUp 0.8s ease-out 0.1s both;
+
+  @media (min-width: 768px) { margin-bottom: 10px; }
+  @media (max-width: 576px) { margin-bottom: 6px; }
+
+  strong {
+    color: $noah-dark-green;
+    font-weight: 600;
+  }
+}
+
+.hero-subtext {
+  color: $noah-gray;
+  line-height: 1.4;
+  margin-bottom: 16px;
+
+  @media (min-width: 768px) { margin-bottom: 20px; }
+  @media (max-width: 576px) { margin-bottom: 12px; }
+
+  strong {
+    color: $noah-black;
+    font-weight: 600;
+  }
+}
+
+.hero-title {
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1.1;
+  background: linear-gradient(135deg, $noah-dark-green 0%, $noah-green 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: slideUp 0.8s ease-out 0.2s both;
+
+  @media (min-width: 768px) { margin-bottom: 16px; }
+  @media (max-width: 576px) { margin-bottom: 10px; }
+}
+
+.hero-highlight {
+  color: $noah-black;
+  margin-bottom: 24px;
+  animation: slideUp 0.8s ease-out 0.3s both;
+
+  @media (min-width: 768px) { margin-bottom: 32px; }
+  @media (max-width: 576px) { margin-bottom: 20px; }
+
+  strong {
+    color: $noah-green;
+    font-weight: 700;
+  }
+}
+
+.hero-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  animation: slideUp 0.8s ease-out 0.4s both;
+  justify-content: flex-start;
+  margin: 0;
+
+  @media (min-width: 577px) { gap: 16px; }
+
+  .feature {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    background: white;
+    color: $noah-black;
+    border: 1px solid $noah-light-green;
+    border-radius: 32px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+
+    @media (min-width: 577px) {
+      gap: 8px;
+      padding: 12px 24px;
+      border: 2px solid $noah-light-green;
+      border-radius: 32px;
+
+      &:hover {
+        transform: translateY(-2px);
+        border-color: $noah-green;
+        box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
+        background: rgba(46, 125, 50, 0.05);
+      }
+    }
+
+    .feature-check {
+      font-weight: bold;
+      color: $noah-green;
+    }
+  }
+}
+
+.hero-micro-text {
+  color: $noah-dark-green;
+  font-weight: 500;
+  margin-top: 12px;
+  animation: slideUp 0.8s ease-out 0.5s both;
+
+  @media (min-width: 577px) { margin-top: 16px; }
+}
+
+// ===== 3. Banner na úvodní stránce =====
+// Text snímku se píše v Grafika → Bannery (HTML se třídami .hero-slider__*).
+.hero-slider {
+  &__content {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  &__claim {
+    margin: 0 0 10px 0;
+    font-size: 26px;
+    font-weight: 500;
+    color: #fff;
+
+    @media (max-width: $mobile) {
+      font-size: 20px;
+      line-height: 1.2;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: unquote("clamp(32px, 8vw, 52px)");
+    color: #fff;
+
+    @media (max-width: $tablet) {
+      font-size: unquote("clamp(28px, 6vw, 40px)");
+    }
+  }
+
+  &__brush {
+    position: relative;
+    display: inline-block;
+  }
+
+  // Barevný tah štětcem pod slovem v nadpisu: v novém vzhledu se nepoužívá.
+  &__brush-bg {
+    display: none;
+  }
+
+  &__brush-text {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+  }
+
+  &__badges {
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+    padding: 0;
+    list-style: none;
+
+    @media (max-width: $mobile) {
+      gap: 10px;
+
+      .hero-slider__badge:nth-child(n+5) {
+        display: none;
+      }
+    }
+  }
+
+  &__badge {
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    padding: 2px 12px;
+    border-radius: 8px;
+    font-size: 22px;
+
+    @media (max-width: $mobile) {
+      font-size: 16px;
+      padding: 6px 12px;
+    }
+  }
+
+  // Tlačítko v banneru: vždy zelená značky, ať je v HTML snímku nastavená jakákoli barva.
+  .btn[data-cta-background] {
+    background-color: $noah-cta;
+    border-color: $noah-cta;
+    color: #fff;
+
+    &:hover {
+      background-color: darken($noah-cta, 6%);
+      border-color: darken($noah-cta, 6%);
+    }
+  }
+}
+
+#banner1 {
+  overflow: hidden !important;
+}
+
+.carousel:not(.carousel-active) {
+  overflow: visible;
+}
+
+// Prolínání snímků místo posunu
+#banner1.carousel {
+  .carousel-inner {
+    .carousel-item {
+      display: block !important;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      transform: none !important;
+      transition: opacity 0.6s ease-in-out;
+
+      &.active {
+        opacity: 1;
+        position: relative;
+        z-index: 2;
+      }
+
+      &.carousel-item-next.carousel-item-left,
+      &.carousel-item-prev.carousel-item-right {
+        opacity: 1;
+        z-index: 3;
+      }
+
+      &.active.carousel-item-left,
+      &.active.carousel-item-right {
+        opacity: 0;
+        z-index: 1;
+      }
+    }
+  }
+}
+
+// ===== 4. Obsahové bloky v textech =====
+// Odstavce <p class="tip|info|warning">
+p {
+  &.tip,
+  &.info,
+  &.warning {
+    margin: 1rem 0;
+    background-repeat: no-repeat;
+    background-size: 20px;
+    background-position: 14px 16px;
+    padding: 14px 16px;
+    text-indent: 24px;
+    line-height: 1.7rem;
+    border-radius: map-get($radius-sizes, "2");
+  }
+
+  &.tip {
+    background-color: rgba($color-success, 0.075);
+    background-image: url("https://noah.s3.cdn-upgates.com/y/y6750317f0a798-tip-icon.png");
+
+    strong:first-of-type { color: $color-success; }
+  }
+
+  &.info {
+    background-color: rgba($color-info, 0.075);
+    background-image: url("https://noah.s3.cdn-upgates.com/z/z675031c03fc55-info-icon.png");
+
+    strong:first-of-type { color: $color-info; }
+  }
+
+  &.warning {
+    background-color: rgba($color-warning, 0.075);
+    background-image: url("https://noah.s3.cdn-upgates.com/2/26750317ec93e3-warning-icon.png");
+
+    strong:first-of-type { color: $color-warning; }
+  }
+}
+
+// Rozbalovací <details>
+details {
+  border-bottom: 1px solid rgba(242, 237, 238, 0.75);
+  text-align: left;
+  transition: padding-bottom 0.3s ease;
+  font-size: 1rem;
+
+  summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 0.67rem 0;
+    user-select: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.2375;
+    color: $noah-cta;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+
+    &:hover { opacity: 0.7; }
+
+    &:focus-visible {
+      outline: 2px solid rgba(0, 0, 0, 0.3);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    &::-webkit-details-marker { display: none; }
+
+    &::after {
+      content: "\002B";
+      width: 32px;
+      height: 32px;
+      margin-left: 1rem;
+      flex-shrink: 0;
+      background-color: rgba(242, 237, 238, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 300;
+      transition: transform 0.3s ease;
+    }
+  }
+
+  &[open] {
+    padding-bottom: 1.5rem;
+
+    summary {
+      background-size: 100% 1px;
+      margin-bottom: 1.5rem;
+
+      &::after { transform: rotate(45deg); }
+    }
+
+    summary + h4 { margin-top: 0; }
+
+    > *:not(summary) { animation: fadeInContent 0.4s ease; }
+  }
+}
+
+@keyframes fadeInContent {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// Seznamy v textech s fajfkou místo puntíku
+.page {
+  article:not(.ContentPage) {
+    ul:not(:is(.nav-tabs, .list-unstyled, .list-group)) {
+      margin-left: -1rem;
+
+      li {
+        padding-left: 0.5rem;
+
+        &::marker {
+          color: rgba(74, 54, 55, 1);
+          content: "✔";
+        }
+      }
+    }
+  }
+}
+
+// Štítky <ul class="tag-list">
+.tag-list {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: start;
+  gap: 0.5rem;
+
+  li {
+    list-style: none;
+    display: inline-flex;
+    border-radius: 0.25rem;
+    padding: 0.2rem 0.5rem;
+    background: #f9fbfa;
+    color: rgb(80, 58, 48);
+
+    @media (max-width: 767.98px) {
+      font-size: 0.875rem;
+      font-weight: normal;
+    }
+  }
+}
+
+// Obrázek + text vedle sebe (v popisech produktů)
+.desc-image-half-left {
+  display: flex;
+  padding: 24px 0;
+  flex-wrap: wrap;
+
+  .desc-image-half-left__image {
+    width: 40%;
+    padding: 0 24px 0 0;
+    position: relative;
+
+    img { border-radius: 7.2px !important; }
+  }
+
+  .desc-image-half-left__text {
+    width: 60%;
+    padding: 0 0 0 24px;
+  }
+
+  &.hero {
+    align-items: flex-start;
+
+    h2 { margin: 0 0 0.5rem 0; }
+    p.hero-text { font-size: 1.2rem; }
+  }
+}
+
+.desc-image-half-right {
+  display: flex;
+  padding: 24px 0;
+  align-items: flex-start;
+
+  .desc-image-half-right__image {
+    width: 40%;
+    padding: 0 0 0 24px;
+    position: relative;
+
+    img { border-radius: 7.2px !important; }
+  }
+
+  .desc-image-half-right__text {
+    width: 60%;
+    padding: 0 24px 0 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .desc-image-half-left {
+    padding: 24px 0;
+
+    .desc-image-half-left__image {
+      flex: 0 0 100%;
+      max-width: 100%;
+      order: 2;
+      padding: 24px 0 0;
+      text-align: center;
+      position: relative;
+
+      img {
+        position: relative;
+        border-radius: 7.2px !important;
+      }
+    }
+
+    .desc-image-half-left__text {
+      flex: 0 0 100%;
+      max-width: 100%;
+      order: 1;
+      padding: 0;
+    }
+
+    &.hero {
+      padding: 24px 0 0;
+
+      .desc-image-half-left__image {
+        order: 1;
+        padding: 0 0 24px;
+      }
+
+      .desc-image-half-left__text { order: 2; }
+    }
+  }
+
+  .desc-image-half-right {
+    display: block;
+    padding: 24px 0;
+
+    .desc-image-half-right__image {
+      width: 100%;
+      padding: 24px 0 0;
+      text-align: center;
+      position: relative;
+
+      img {
+        position: relative;
+        border-radius: 7.2px !important;
+        right: 0;
+      }
+    }
+
+    .desc-image-half-right__text {
+      width: 100%;
+      padding: 0;
+    }
+  }
+
+  figcaption { display: none; }
+}
+
+// ===== 5. Detail produktu =====
+#description {
+  img { border-radius: map-get($radius-sizes, "2"); }
+}
+
+.pd-prices {
+  font-family: $font-family-base;
+}
+
+// Množstevní slevy (HTML je v poli „Dodatečné informace u produktu 3“, obsluhuje quantity-selector.js)
+.product_text3 {
+  .quantity-discounts {
+    border-radius: 8px;
+
+    h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #333;
+      margin: 0 0 20px 0;
+    }
+
+    .discount-boxes {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+
+      .box {
+        position: relative;
+        padding: 8px 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: white;
+        user-select: none;
+
+        &:first-child:not(.highlight) {
+          border-style: solid;
+          border-color: #d0d0d0;
+        }
+
+        &:not(.selected):hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          border-color: #b5502f;
+          background: rgba(181, 80, 47, 0.05);
+
+          .quantity { color: #b5502f; }
+          .price { color: rgba(80, 58, 48, 0.8); }
+        }
+
+        &:active {
+          transform: translateY(0);
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        &.selected {
+          border: 2px solid #2e7d32 !important;
+          background: #eef5ed !important;
+          box-shadow: 0 2px 8px rgba(46, 125, 50, 0.15);
+          transform: translateY(0);
+
+          .quantity {
+            color: #2e7d32;
+            font-weight: 600;
+          }
+
+          .price { color: #2e7d32; }
+
+          .saved {
+            color: #2e7d32;
+            opacity: 0.8;
+          }
+
+          &.highlight .savings {
+            background: #b5502f;
+            transform: scale(1.1);
+          }
+        }
+
+        &.highlight {
+          border-style: solid;
+
+          .savings {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #b5502f;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            z-index: 1;
+          }
+
+          &:hover .savings { transform: scale(1.1); }
+        }
+
+        .quantity {
+          display: block;
+          font-size: 16px;
+          font-weight: 500;
+          transition: color 0.3s ease;
+        }
+
+        .price {
+          display: block;
+          font-size: 13px;
+          color: rgba(80, 58, 48, 0.6);
+          transition: color 0.3s ease;
+        }
+
+        .saved {
+          display: block;
+          font-size: 11px;
+          color: rgba(80, 58, 48, 0.5);
+          font-style: italic;
+          margin-top: 2px;
+        }
+
+        &.loading {
+          .quantity, .price {
+            color: rgba(80, 58, 48, 0.3);
+            animation: pulse 1.5s ease-in-out infinite;
+          }
+        }
+      }
+    }
+
+    .note {
+      margin: 15px 0 0 0;
+      font-size: 13px;
+      color: rgba(80, 58, 48, 0.6);
+      font-style: italic;
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+// ===== 6. Drobnosti =====
+// Cookie lišta
+.CA {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  width: 100%;
+}
+
+.pl-0 {
+  word-break: normal !important;
+}
+
+.p-i-desc {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 767.98px) {
+  .p-i-desc {
+    flex-direction: column;
+  }
+
+  #collapseSubcategories .subct-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .5rem;
+  }
+
+  #collapseSubcategories .card {
+    min-width: 100%;
+    margin: 0;
+    column-gap: .25rem;
+  }
+}
+
+// ===== 7. Kategorie: kompaktní hlavička + spodní text (2026-12-06) =====
+main.page:has(.pg-txt .hero-container){row-gap:20px!important}
+@media (min-width:768px){main.page:has(.pg-txt .hero-container){row-gap:28px!important}}
+main.page:has(.pg-txt .hero-container) .pg-txt-bottom{margin-top:24px}
+.pg-txt .hero-content,.pg-txt .hero-intro,.pg-txt .hero-features{animation:none!important}
+.pg-txt .hero-intro{font-size:1rem;color:#5f6b5c;max-width:640px;margin:0 0 14px!important;line-height:1.5;text-align:left}
+.pg-txt .hero-features{gap:8px!important;justify-content:flex-start}
+.pg-txt .hero-features .feature{padding:7px 14px!important;border:0!important;background:#eef5ed;color:#051a11;font-size:.875rem;font-weight:600;border-radius:999px;white-space:nowrap}
+.pg-txt .hero-features .feature:hover{transform:none!important;box-shadow:none!important}
+@media (max-width:576px){
+ .pg-txt .hero-intro{font-size:.9375rem;margin-bottom:12px!important;padding:0}
+ .pg-txt .hero-features{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin:0 -16px!important;padding:0 16px}
+ .pg-txt .hero-features::-webkit-scrollbar{display:none}
+ .pg-txt .hero-features .feature{flex:0 0 auto;font-size:.8125rem;padding:6px 12px!important}
+}
+.pg-txt-bottom .text{text-align:left;max-width:760px;margin:0;background:#faf9f7;border-radius:16px;padding:28px 32px;color:#4d4d4d;line-height:1.65}
+@media (max-width:576px){.pg-txt-bottom .text{padding:20px 18px;border-radius:12px}}
+.pg-txt-bottom .text h3{font-size:1.375rem;margin:0 0 12px;color:#1f2a1d}
+.pg-txt-bottom .text h4{font-size:1.0625rem;margin:20px 0 8px;color:#1f2a1d}
+.pg-txt-bottom .text ul{list-style:none;padding:0;margin:0 0 16px}
+.pg-txt-bottom .text ul li{position:relative;padding:8px 0 8px 30px;border-bottom:1px solid #ecebe7}
+.pg-txt-bottom .text ul li:last-child{border-bottom:0}
+.pg-txt-bottom .text ul li:before{content:"";position:absolute;left:0;top:12px;width:18px;height:18px;border-radius:50%;background:#4caf50 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.pg-txt-bottom .text ul li strong{color:#051a11}
+.pg-txt-bottom .text p:last-child{margin-bottom:0}
+.pg-txt-bottom .text small{color:#8a8a8a}
+// ===== konec Kategorie =====
+
+
+/* ===== DESIGN 2026-12: karty produktu, CTA, mobil detail (Claude) ===== */
+article.p-i{border-radius:14px;transition:box-shadow .2s ease,transform .2s ease}
+article.p-i:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(31,42,29,.1)}
+article.p-i .p-i-header{min-height:2.6em;display:flex;align-items:flex-start;justify-content:flex-start;font-size:.9375rem;font-weight:600;line-height:1.3}
+article.p-i .p-i-header a{font-size:inherit;font-weight:inherit;line-height:inherit}
+@media (max-width:575.98px){article.p-i .p-i-header{font-size:.875rem}}
+article.p-i .p-i-desc{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;border-top:0!important;margin-top:.25rem!important;padding-top:0!important;font-size:.8125rem;line-height:1.45}
+article.p-i .p-i-price{margin-top:.75rem}
+article.p-i .p-i-price .price-main{font-size:1.25rem;color:#1f2a1d!important}
+article.p-i .quantity{display:none!important}
+article.p-i .btn-to-cart{display:flex;justify-content:center;align-items:center;gap:.5rem;width:100%;margin-top:.75rem!important;padding:.7rem 1rem;border-radius:999px;box-shadow:none!important}
+article.p-i .btn-to-cart span{display:inline!important}
+@media (max-width:575.98px){article.p-i .p-i-desc{display:none!important}article.p-i .btn-to-cart{padding:.6rem .5rem;font-size:.875rem}}
+@media (max-width:767.98px){.pd-pht-main img{max-height:42vh;width:auto}}
+/* --- davka 2 --- */
+@media (max-width:991.98px){.pd-info .pd-prices{order:1}.pd-info .pd-tocart{order:2}.pd-info .product_text3{order:3}.pd-info .pd-inf-top-hr{order:4}.pd-info .product_text2{order:4}.pd-info .pd-shrt-desc{order:5;text-align:left}}
+.pd-info .product_text2{background:#f1f6f0!important;color:#051a11;font-size:.875rem;line-height:1.7;text-align:center;border:0!important;box-shadow:none!important}
+.product_text3 .quantity-discounts h3{font-size:1rem;margin:0 0 .75rem}
+.product_text3 .quantity-discounts .discount-boxes{gap:10px;flex-wrap:nowrap}
+.product_text3 .quantity-discounts .discount-boxes .box{flex:1 1 0;padding:12px 14px;border:1.5px solid #dfe6dc!important;border-radius:12px;text-align:center}
+.product_text3 .quantity-discounts .discount-boxes .box.selected{border-color:#2e7d32!important;background:#eef5ed!important;box-shadow:none}
+.product_text3 .quantity-discounts .discount-boxes .box:not(.selected):hover{border-color:#2e7d32!important;background:#f7faf6;box-shadow:none}
+.product_text3 .quantity-discounts .discount-boxes .box:not(.selected):hover .quantity{color:#2e7d32}
+.product_text3 .quantity-discounts .discount-boxes .box.highlight .savings{top:-10px;right:8px;border-radius:999px;padding:2px 8px;background:#b5502f}
+.product_text3 .quantity-discounts .note{margin-top:.6rem;font-size:.75rem}
+main.bic-hp>.bnr-main{order:0}main.bic-hp>.hdln{order:1}main.bic-hp>.top-offer{order:2}main.bic-hp>.subct-hp{order:3}main.bic-hp>.artcl{order:4}main.bic-hp>.bic-hptxt{order:5}main.bic-hp>.n-l{order:6}main.bic-hp>.pg-txt-widget{order:7}main.bic-hp>.bnr-cvr2{order:8}
+main.bic-hp>.section:not(.bnr-main):not(.bnr-cvr2)>.container>.max{padding-top:2.25rem!important;padding-bottom:2.25rem!important}
+main.bic-hp>.top-offer>.container>.max{row-gap:1.5rem!important}
+main.bic-hp .bic-hptxt h1{margin-bottom:2rem!important}
+.anim-i{transition-duration:.25s!important;transition-delay:0s!important;animation-duration:.25s!important;animation-delay:0s!important}
+/* --- stitky vyhod v detailu --- */
+.pd-info .product_text2:has(.usp){display:flex;flex-wrap:wrap;gap:8px;background:transparent!important;padding:0!important;text-align:left;justify-content:flex-start}
+.pd-info .product_text2 .usp-sep{display:none}
+.pd-info .product_text2 .usp{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 10px;border-radius:999px;background:#eef5ed;color:#051a11;font-size:.8125rem;font-weight:600;line-height:1.3;white-space:nowrap}
+.pd-info .product_text2 .usp:before{content:"";width:14px;height:14px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:991.98px){.pd-info .product_text2:has(.usp){justify-content:center}}
+/* --- kosik a doprava --- */
+.order-alerts{gap:8px!important;font-size:.875rem!important}
+.order-alerts .alert{padding:9px 14px;border:0;border-radius:12px;margin:0;line-height:1.45}
+.order-alerts .alert p{margin:0}
+.order-alerts .alert-cy{background:#eef5ed;color:#051a11}
+.order-alerts .alert-ye{background:#fdf3e1;color:#6b4a12}
+table.table-md-clear-down tr:has(input[type=radio]){cursor:pointer;transition:background .15s ease}
+table.table-md-clear-down tr:has(input[type=radio]):hover td{background:#f7faf6}
+table.table-md-clear-down tr:has(input[type=radio]:checked) td{background:#eef5ed}
+table.table-md-clear-down tr:has(input[type=radio]) td:first-child{border-radius:12px 0 0 12px}
+table.table-md-clear-down tr:has(input[type=radio]) td:last-child{border-radius:0 12px 12px 0;padding-right:12px}
+.product_text3 .quantity-discounts .discount-boxes .box .saved{font-size:.75rem;font-style:normal;font-weight:600;color:#2e7d32!important;opacity:1!important;margin-top:4px}
+/* --- tlacitko V kosiku v karte --- */
+article.p-i .btn-in-cart{display:flex;justify-content:center;align-items:center;gap:.5rem;width:100%;margin-top:.75rem!important;padding:.7rem 1rem;border-radius:999px;background:#eef5ed!important;color:#2e7d32!important;border:1px solid #cfe3cd!important;box-shadow:none!important}
+article.p-i .btn-in-cart span{display:inline!important}
+@media (max-width:575.98px){article.p-i .btn-in-cart{padding:.6rem .5rem;font-size:.875rem}}
+/* --- uvod: jen rada Doporucujeme bez zalozek (sety z uvodu odebrany 2026-12-08, Jan) --- */
+main.bic-hp .top-offer .p-l-tabs-nav{display:none!important}
+main.bic-hp .top-offer .tab-content>.tab-pane.t-o-rcm{display:block!important;opacity:1!important;pointer-events:auto!important}
+main.bic-hp .top-offer .tab-content>.tab-pane::before{display:block;text-align:left;font-family:#{$font-family-advanced};font-weight:600;font-size:1.5rem;font-size:#{'clamp(1.5rem, calc(1.1rem + 1.4vw), 2.106rem)'};line-height:1.2;margin-bottom:1.5rem;color:#0c1310}
+main.bic-hp .top-offer .t-o-rcm::before{content:'Doporučujeme'}
+/* uvod: v radach jsou 4 produkty, sablona pocita s 5 na radek; po zarovnani vlevo by vpravo zustala dira (Designer pocet na radek nenabizi) */
+@media (min-width:1204px){main.bic-hp .top-offer .tab-pane article.p-i{flex:1 1 calc(25% - 16px);max-width:calc(25% - 16px)}}
+/* --- uvod: blok recenzi --- */
+.noah-reviews{text-align:left;padding:1rem 2rem;max-width:1204px;margin-left:auto;margin-right:auto}
+@media (min-width:1502px){.noah-reviews{max-width:1504px}}
+@media (max-width:575.98px){.noah-reviews{padding:1rem 15px}}
+.noah-reviews__title{font-family:#{$font-family-advanced};font-weight:600;font-size:1.5rem;font-size:#{'clamp(1.5rem, calc(1.1rem + 1.4vw), 2.106rem)'};line-height:1.2;margin:0 0 .5rem;color:#0c1310}
+.noah-reviews__summary{margin:0 0 1.5rem;color:#444}
+.noah-reviews__stars{color:#c98a1b;letter-spacing:2px;font-size:1.1rem}
+.noah-reviews__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:left}
+.noah-reviews__card{margin:0;padding:1.25rem;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:.5rem}
+.noah-reviews__card blockquote{margin:0;padding:0;border:0;font-size:1rem;line-height:1.45;color:#222;flex:1}
+.noah-reviews__card figcaption{font-size:.8125rem;color:#6b6b6b}
+.noah-reviews__link{display:inline-block;margin-top:1.25rem;color:#2e7d32;font-weight:600;text-decoration:underline}
+@media (max-width:991.98px){.noah-reviews__grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:575.98px){.noah-reviews__grid{grid-template-columns:1fr}}
+main.bic-hp>.pg-txt-widget:has(.noah-reviews){order:3}
+main.bic-hp>.pg-txt-widget:not(:has(.noah-reviews)){display:none}
+/* --- uvod: blok clanku skryt (titulky s nazvy nemoci), clanky zustavaji v blogu --- */
+main.bic-hp>.artcl{display:none!important} /* jen uvodni stranka; skryti v Designeru platilo pro cely web a rozbilo /clanky-o-zdravi */
+main.bic-hp .bic-hptxt ul{padding-left:1.25rem;margin:0}
+main.bic-hp .bic-hptxt li{margin-bottom:.4rem}
+/* --- uvod: Proc vybrat NOAH jako karty --- */
+main.bic-hp .bic-hptxt .row{display:block}
+main.bic-hp .bic-hptxt .pg-txt-col-1{display:block!important;width:100%!important;max-width:100%!important;flex:0 0 100%!important}
+main.bic-hp .bic-hptxt .pg-txt-col-1>.text{text-align:left!important;width:100%!important;max-width:100%!important;flex:1 1 100%!important}
+main.bic-hp .bic-hptxt h1{margin-bottom:1rem!important;border:0!important}
+main.bic-hp .bic-hptxt .why-intro{max-width:44rem;margin:0 0 2.5rem;color:#444;font-size:1.0625rem;line-height:1.6}
+main.bic-hp .bic-hptxt .text h2{font-size:1.5rem;margin:0 0 1.5rem;text-align:left}
+main.bic-hp .bic-hptxt ul.why-grid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:0;margin:0;text-align:left}
+main.bic-hp .bic-hptxt ul.why-grid>li{margin:0;padding:1.5rem 1.25rem;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:.35rem}
+main.bic-hp .bic-hptxt ul.why-grid>li::before{content:''!important;display:block;position:static!important;width:48px;height:48px;margin:0 0 .75rem;border-radius:50%;background-color:#eef5ed;background-repeat:no-repeat;background-position:center;background-size:24px}
+main.bic-hp .bic-hptxt ul.why-grid>li strong{font-family:#{$font-family-advanced};font-weight:600;font-size:1.0625rem;color:#0c1310}
+main.bic-hp .bic-hptxt ul.why-grid>li span{color:#555;font-size:.9375rem;line-height:1.5}
+.why-1::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9'/%3E%3C/svg%3E")}
+.why-2::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z'/%3E%3C/svg%3E")}
+.why-3::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.500'/%3E%3C/svg%3E")}
+.why-4::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.500-3 8.500-7 10-4-1.500-7-5.500-7-10V6l7-3z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E")}
+main.bic-hp .bic-hptxt .pg-txt-col-2{max-width:56rem!important;margin:2.5rem 0 0!important;flex:none!important;width:100%!important}
+@media (max-width:991.98px){main.bic-hp .bic-hptxt ul.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:479.98px){main.bic-hp .bic-hptxt ul.why-grid{grid-template-columns:1fr}}
+/* --- kosik: kroky objednavky jako ukazatel postupu --- */
+ul.tabs-order{border:0!important;display:flex!important;flex-wrap:nowrap;justify-content:center;max-width:640px;margin:0 auto 1.5rem!important;padding:0}
+ul.tabs-order>li.nav-item{flex:1 1 0;width:auto!important;position:relative;margin:0;background:transparent!important}
+ul.tabs-order>li.nav-item>a{flex-direction:column!important;align-items:center;justify-content:flex-start;gap:.5rem!important;background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;color:#6b6b6b!important;font-weight:500!important;padding:.25rem .25rem 0!important;white-space:normal;text-align:center;line-height:1.25;height:auto!important}
+ul.tabs-order>li.nav-item>a::after,ul.tabs-order>li.nav-item>a::before{display:none!important}
+ul.tabs-order>li.nav-item .badge{position:relative;z-index:1;display:flex!important;align-items:center;justify-content:center;width:36px!important;height:36px!important;min-width:36px;padding:0!important;line-height:1;border-radius:50%;background:#fff!important;border:2px solid #cfd8cf;color:#6b6b6b!important;font-size:1rem!important;font-weight:600;box-shadow:none!important}
+ul.tabs-order>li.nav-item~li.nav-item::before{content:'';position:absolute;top:calc(.25rem + 17px);right:50%;width:100%;height:2px;background:#cfd8cf;z-index:0}
+ul.tabs-order>li.nav-item>a.active{color:#0c1310!important;font-weight:600!important;background:transparent!important}
+ul.tabs-order>li.nav-item>a.active .badge{background:#2e7d32!important;border-color:#2e7d32;color:#fff!important}
+ul.tabs-order>li.nav-item:has(a.active)::before,ul.tabs-order>li.nav-item:has(~li a.active)::before{background:#2e7d32!important}
+ul.tabs-order>li.nav-item:has(~li a.active)>a{color:#2e7d32!important}
+ul.tabs-order>li.nav-item:has(~li a.active) .badge{border-color:#2e7d32;color:transparent!important;background:#eef5ed url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E") center/18px no-repeat!important}
+@media (max-width:575.98px){ul.tabs-order>li.nav-item>a{font-size:.8125rem!important}ul.tabs-order>li.nav-item .badge{width:32px!important;height:32px!important;min-width:32px}ul.tabs-order>li.nav-item~li.nav-item::before{top:calc(.25rem + 15px)}}
+/* --- hlavicka: stejne polozky a kosik v normalni i prilepene hlavicce --- */
+@media (min-width:1200px){
+header.Header.fixed-top .dropdown.ft-none{display:block!important}
+header.Header.fixed-top .user-cart-ico{display:none!important}
+header.Header ._btn_cart{width:42px!important;height:42px!important;min-width:42px;padding:0!important;border-radius:50%!important;margin-left:.5rem;box-shadow:none!important;justify-content:center;align-items:center}
+header.Header ._btn_cart svg{width:18px;height:18px}
+header.Header ._btn_cart .badge{position:absolute!important;top:-6px!important;right:-8px!important;left:auto!important;bottom:auto!important;transform:none!important;min-width:20px;height:20px;line-height:16px;padding:0 5px!important;font-size:.75rem!important;border-radius:999px!important;background:#b5502f!important;color:#fff!important;border:2px solid #fff;box-shadow:none!important}
+header.Header .contact-menu>a.TM{padding-left:.6rem!important;padding-right:.6rem!important}
+}
+/* --- prazdny kosik --- */
+#snippet--cartAjax:has(>.no-item){display:flex;flex-direction:column;align-items:center;text-align:center;max-width:560px;width:100%;margin:1rem auto 0;padding:2.5rem 1.5rem;background:#fff;border-radius:16px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+#snippet--cartAjax>.no-item{order:1;font-size:0!important;line-height:0;color:transparent;margin:0;padding:0;opacity:1!important}
+#snippet--cartAjax>.no-item svg{display:none!important}
+#snippet--cartAjax>.no-item::before{content:'';display:block;width:84px;height:84px;margin:0 auto 1.25rem;border-radius:50%;background:#eef5ed url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='1.600' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9h14l-1.500 10h-11L5 9z'/%3E%3Cpath d='M9 9l3-5 3 5'/%3E%3Cpath d='M10 13v3M14 13v3'/%3E%3C/svg%3E") center/42px no-repeat}
+#snippet--cartAjax>.no-item::after{display:block;font-family:#{$font-family-advanced};font-weight:600;font-size:1.5rem;line-height:1.3;color:#0c1310;content:'Váš košík je zatím prázdný'}
+#snippet--cartAjax:has(>.no-item)::before{order:2;margin:.5rem 0 1.5rem;color:#555;font-size:1rem;line-height:1.5;content:'Vyberte si z přírodních extraktů a tinktur. Od 1 200 Kč máte dopravu zdarma.'}
+html[lang=sk] #snippet--cartAjax>.no-item::after{content:'Váš košík je zatiaľ prázdny'}
+html[lang=sk] #snippet--cartAjax:has(>.no-item)::before{content:'Vyberte si z prírodných extraktov a tinktúr.'}
+#snippet--cartAjax:has(>.no-item)>a.btn{order:3;background:#2e7d32!important;border-color:#2e7d32!important;color:#fff!important;border-radius:999px;padding:.8rem 1.75rem;font-weight:600;box-shadow:none!important}
+/* --- part: stranka clanku (/clanky-o-zdravi a podrubriky), 2026-12-07 --- */
+/* Designer: Seznam clanku = varianta 2 (3 sloupce). Theme ji dela pres card-columns (radi po sloupcich shora dolu) -> grid radi po radcich */
+main .articles-columns{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem;column-count:auto!important;margin-top:0!important}
+@media (max-width:991.98px){main .articles-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}}
+@media (max-width:575.98px){main .articles-columns{grid-template-columns:1fr;gap:1rem}}
+main .articles-columns>article.a-i{display:flex!important;flex-direction:column;align-items:stretch!important;gap:0!important;width:auto!important;margin:0!important;background:#fff;border-radius:14px;box-shadow:0 2px 14px rgba(12,19,16,.07);overflow:hidden;text-align:left;transition:box-shadow .2s,transform .2s}
+main .articles-columns>article.a-i:hover{box-shadow:0 8px 26px rgba(12,19,16,.12);transform:translateY(-2px)}
+main .articles-columns>article.a-i>hr{display:none}
+main .articles-columns>article.a-i>.figure{margin:0!important;aspect-ratio:16/9;overflow:hidden}
+main .articles-columns>article.a-i>.figure img{width:100%!important;height:100%!important;object-fit:cover;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;transition:transform .4s}
+main .articles-columns>article.a-i:hover>.figure img{transform:scale(1.03)}
+main .articles-columns>article.a-i>h3{margin:1rem 1.15rem .5rem!important;font-size:1.12rem!important;line-height:1.35!important;text-align:left!important}
+main .articles-columns>article.a-i>h3 a{color:#0c1310!important;text-decoration:none!important}
+main .articles-columns>article.a-i>h3 a:hover{color:#2e7d32!important}
+main .articles-columns>article.a-i>.a-i-text{margin:0 1.15rem .6rem!important;font-size:.92rem;line-height:1.55;color:#4b5a4e;text-align:left!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+main .articles-columns>article.a-i>.a-i-text p{margin:0!important}
+main .articles-columns>article.a-i>.a-i-text p+p{display:none}
+main .articles-columns>article.a-i>a.btn{align-self:flex-start;margin:auto 1.15rem 1.15rem!important;padding:.25rem 0!important;background:none!important;box-shadow:none!important;color:#2e7d32!important;font-weight:600}
+/* Zalozky (obsah) vpravo opakuji seznam clanku. Skryto jen tady: v Designeru by se skryly na vsech textovych strankach */
+main:has(.articles-columns) .bic-hptxt aside{display:none!important}
+/* Uvodni text: nadpis opakuje H1 stranky */
+main:has(.articles-columns) .bic-hptxt .hero-title{display:none!important}
+main:has(.articles-columns) .bic-hptxt .hero-container{text-align:left}
+main:has(.articles-columns) .bic-hptxt .hero-features{justify-content:flex-start}
+main:has(.articles-columns) .subct{padding-top:1rem!important;padding-bottom:1rem!important}
+
+/* --- part: stranka kosiku 2026-12-07 (Designer u kosiku nabizi jen pozadi/okraje/stiny, rozlozeni do dvou sloupcu neumi) --- */
+@media (min-width:992px){
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product){display:grid!important;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"alerts alerts" "items sum" "items btns" "items .";grid-template-rows:auto auto auto 1fr;column-gap:2rem;row-gap:1.25rem;align-items:start}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartAlertAjax{grid-area:alerts}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartAjax{grid-area:items;background:#fff;border-radius:16px;box-shadow:0 2px 14px rgba(12,19,16,.07);padding:.5rem 1.5rem}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartSummaryAjax{grid-area:sum;margin:0!important;width:auto!important;background:#fff;border-radius:16px;box-shadow:0 2px 14px rgba(12,19,16,.07);padding:1.25rem 1.5rem .5rem}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartSummaryAjax>[class*=col-]{flex:0 0 100%!important;max-width:100%!important;padding:0!important}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartButtonsAjax{grid-area:btns;flex-direction:column!important;gap:.75rem!important}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartButtonsAjax>a{width:100%;justify-content:center}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartButtonsAjax>a:not(.order-button-back){order:-1;border-radius:999px!important;padding-top:.9rem!important;padding-bottom:.9rem!important;font-size:1.05rem}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartButtonsAjax>a.order-button-back{background:none!important;box-shadow:none!important;color:#4b5a4e!important}
+#snippet--cartAjax .table-items thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#6b776d;font-weight:600}
+#snippet--cartAjax .cart-row-product .cart-col-1 img{width:64px!important;height:auto!important}
+}
+#snippet--cartAjax .cart-row-product .cart-col-2>a{color:#0c1310!important;text-decoration:none!important}
+#snippet--cartAjax .cart-row-product .cart-col-2>a:hover{color:#2e7d32!important}
+/* Pole pro kupon je v teme bile bez okraje; v bile karte kosiku by nebylo videt */
+#snippet--cartAjax input.VoucherCode{background:#f1f5f0!important;border:1px solid #d5dfd6!important}
+#snippet--cartSummaryAjax .summary-total,#snippet--cartSummaryAjax .summary-total td,#snippet--cartSummaryAjax .summary-total th{background:transparent!important}
+#snippet--cartSummaryAjax .summary-total tr:last-child td,#snippet--cartSummaryAjax .summary-total tr:last-child th{border-bottom:0!important}
+
+@media (max-width:991.98px){
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartAjax{background:#fff;border-radius:16px;box-shadow:0 2px 14px rgba(12,19,16,.07);padding:.5rem 1rem 1rem}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartAjax .ui-spinner{background:#f1f5f0!important;border-radius:999px!important}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartSummaryAjax{margin:0!important;width:auto!important;background:#fff;border-radius:16px;box-shadow:0 2px 14px rgba(12,19,16,.07);padding:.75rem 1rem}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartSummaryAjax>[class*=col-]{padding:0!important;margin:0!important;flex:0 0 100%!important;max-width:100%!important}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartButtonsAjax{flex-wrap:wrap!important}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartButtonsAjax>a{white-space:nowrap}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartButtonsAjax::after{flex:0 0 100%}
+}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartButtonsAjax::after{content:'✓\00a0 Odesíláme\00a0 do\00a0 24\00a0 hodin    ✓\00a0 30\00a0 dní\00a0 na\00a0 vrácení    ✓\00a0 Česká\00a0 výroba';white-space:pre-wrap;order:2;text-align:center;font-size:.8rem;line-height:1.6;color:#5b6b5e}
+html[lang=sk] .max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartButtonsAjax::after{content:'✓\00a0 Odosielame\00a0 do\00a0 24\00a0 hodín    ✓\00a0 30\00a0 dní\00a0 na\00a0 vrátenie    ✓\00a0 Česká\00a0 výroba'}
+
+/* Prazdne znacky Designeru (start-hiding apod.) jsou na ostrem webu display:block a v main s gap delaly velkou mezeru nad obsahem */
+start-hiding,end-hiding,start-sortable,end-sortable,start-content,end-content,start-hiding-group,end-hiding-group{display:none!important}
+
+/* ===== /DESIGN 2026-12 ===== */
+
+/* === clanky modern bloky 2026-12 === */
+body.page-article .text-site h2{font:600 1.5rem/1.3 #{$font-family-advanced};margin:2.4rem 0 .8rem;padding-bottom:.4rem;border-bottom:2px solid #eef6ee}
+body.page-article .text-site h2::before{content:"";display:inline-block;width:.45em;height:.45em;background:#2e7d32;border-radius:50%;margin-right:.5em;vertical-align:middle}
+body.page-article .text-site h3{font:600 1.15rem #{$font-family-advanced};margin:1.6rem 0 .4rem}
+body.page-article .text-site .lead{font-size:1.2rem;line-height:1.65;color:#33423a}
+body.page-article .text-site img.cover{width:100%;border-radius:14px;margin:0 0 1.2rem;aspect-ratio:3/2;object-fit:cover}
+body.page-article .text-site .summary{background:#eef6ee;border-radius:14px;padding:18px 22px;margin:1.5rem 0;border:1px solid #d3e6d4}
+body.page-article .text-site .summary b.t{display:block;font:600 .8rem #{$font-family-advanced};letter-spacing:.08em;text-transform:uppercase;color:#2e7d32;margin-bottom:.4rem}
+body.page-article .text-site .summary ul{margin:0;padding-left:1.2rem}body.page-article .text-site .summary li{margin:.25rem 0}
+body.page-article .text-site .callout{display:grid;grid-template-columns:2.4rem 1fr;gap:.2rem .8rem;border-radius:12px;padding:16px 18px;margin:1.4rem 0;border:1px solid transparent;border-left-width:5px}
+body.page-article .text-site .callout::before{content:"";width:2.4rem;height:2.4rem;border-radius:50%;background:#fff center/55% no-repeat;grid-row:1/3}
+body.page-article .text-site .callout b.t{font:600 .8rem #{$font-family-advanced};letter-spacing:.06em;text-transform:uppercase;align-self:end}
+body.page-article .text-site .callout p{margin:0;grid-column:2}
+body.page-article .text-site .callout.tip{background:#eaf5eb;border-color:#cfe8d1;border-left-color:#2e7d32}body.page-article .text-site .callout.tip b.t{color:#2e7d32}
+body.page-article .text-site .callout.tip::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z'/%3E%3C/svg%3E")}
+body.page-article .text-site .callout.info{background:#eaf2fa;border-color:#cfe1f2;border-left-color:#2f6fab}body.page-article .text-site .callout.info b.t{color:#2f6fab}
+body.page-article .text-site .callout.info::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6fab' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.5v.1'/%3E%3C/svg%3E")}
+body.page-article .text-site .callout.warning{background:#fff4e0;border-color:#f3dcae;border-left-color:#e08a00}body.page-article .text-site .callout.warning b.t{color:#b26a00}
+body.page-article .text-site .callout.warning::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b26a00' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2 20h20L12 3zM12 10v4M12 17v.1'/%3E%3C/svg%3E")}
+body.page-article .text-site .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:1.4rem 0}
+body.page-article .text-site .card{border:1px solid #e3e9e4;border-radius:14px;padding:16px 18px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+body.page-article .text-site .card .n{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#2e7d32;color:#fff;font:600 .95rem #{$font-family-advanced};margin-bottom:.5rem}
+body.page-article .text-site .card h4{font:600 1rem #{$font-family-advanced};margin:0 0 .3rem}body.page-article .text-site .card p{margin:0;font-size:.95rem;color:#5d6b63;line-height:1.55}
+body.page-article .text-site .watch{background:#fff;border:1px solid #e3e9e4;border-radius:14px;padding:16px 22px;margin:1.6rem 0}
+body.page-article .text-site .watch b.t{font:600 1rem #{$font-family-advanced}}body.page-article .text-site .watch ul{margin:.5rem 0 0;padding-left:1.2rem}
+body.page-article .text-site .cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#2e7d32,#3f9444);color:#fff;border-radius:16px;padding:20px 24px;margin:2rem 0}
+body.page-article .text-site .cta div{flex:1 1 260px}body.page-article .text-site .cta b{font:600 1.1rem #{$font-family-advanced};display:block;margin-bottom:.2rem}body.page-article .text-site .cta span{font-size:.95rem;opacity:.95}
+body.page-article .text-site .cta a{background:#fff;color:#2e7d32;font-weight:600;text-decoration:none;border-radius:999px;padding:.6rem 1.3rem}
+body.page-article .text-site details{border:1px solid #e3e9e4;border-radius:12px;margin:.6rem 0;background:#fff}
+body.page-article .text-site summary{cursor:pointer;font-weight:600;padding:14px 18px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+body.page-article .text-site summary::after{content:"+";color:#2e7d32;font-size:1.4rem;line-height:1}body.page-article .text-site details[open] summary::after{content:"\2013"}
+body.page-article .text-site details p{margin:0;padding:0 18px 16px;color:#33423a}
+body.page-article .text-site .closing{border-top:1px solid #e3e9e4;margin-top:2rem;padding-top:1rem;color:#5d6b63;font-size:.9rem}
+body.page-article .text-site p.tip{position:relative;background:#eaf5eb;border:1px solid #cfe8d1;border-left:5px solid #2e7d32;border-radius:12px;padding:16px 18px 16px 70px;text-indent:0;line-height:1.7;margin:1.4rem 0}
+body.page-article .text-site p.tip::before{content:"";position:absolute;left:16px;top:14px;width:2.4rem;height:2.4rem;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z'/%3E%3C/svg%3E") center/55% no-repeat}
+body.page-article .text-site p.tip strong:first-of-type{color:#2e7d32}
+body.page-article .text-site p.info{position:relative;background:#eaf2fa;border:1px solid #cfe1f2;border-left:5px solid #2f6fab;border-radius:12px;padding:16px 18px 16px 70px;text-indent:0;line-height:1.7;margin:1.4rem 0}
+body.page-article .text-site p.info::before{content:"";position:absolute;left:16px;top:14px;width:2.4rem;height:2.4rem;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6fab' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.5v.1'/%3E%3C/svg%3E") center/55% no-repeat}
+body.page-article .text-site p.info strong:first-of-type{color:#2f6fab}
+body.page-article .text-site p.warning{position:relative;background:#fff4e0;border:1px solid #f3dcae;border-left:5px solid #e08a00;border-radius:12px;padding:16px 18px 16px 70px;text-indent:0;line-height:1.7;margin:1.4rem 0}
+body.page-article .text-site p.warning::before{content:"";position:absolute;left:16px;top:14px;width:2.4rem;height:2.4rem;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b26a00' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2 20h20L12 3zM12 10v4M12 17v.1'/%3E%3C/svg%3E") center/55% no-repeat}
+body.page-article .text-site p.warning strong:first-of-type{color:#b26a00}
+@media(max-width:600px){body.page-article .text-site .callout{grid-template-columns:1fr}body.page-article .text-site .callout::before{display:none}body.page-article .text-site .callout p{grid-column:1}body.page-article .text-site p.tip,body.page-article .text-site p.info,body.page-article .text-site p.warning{padding:14px 16px}body.page-article .text-site p.tip::before,body.page-article .text-site p.info::before,body.page-article .text-site p.warning::before{display:none}}
+
+/* --- pismo (2026-12-08): patkove pismo nadpisu (Designer) jen pro skutecne nadpisy; tlacitka, ceny, nazvy v kartach a drobne titulky zustavaji v zakladnim pismu kvuli citelnosti. Designer umi nastavit jen jedno pismo pro vsechny nadpisy a tlacitka. --- */
+.btn,.badge,.p-i-header,.p-i-header a,.p-i-price,.p-i-price strong,.pd-prices,.pd-prices strong,.price-main,.h-5,.h-6,h5,h6,.summary-total,.summary-total strong,.uc-title,.uc-price,.cart-row-product,.hero-slider__claim,.hero-slider__badge{font-family:$font-family-base!important}
+h1,h2,h3,h4,.ph-box,.ph-page,.hero-slider__title{font-variant-numeric:lining-nums}
+
+/* --- hlavni nadpis stranky vlevo i na mobilu (2026-12-08): sablona styl nadpisu s linkou (.hlt) na mobilu vzdy centruje, Designer na to prepinac nema --- */
+h1.ph-page,h1.ph-page.hlt{text-align:left!important}
+
+/* --- paticka: logo + veta o znacce + pracovni doba (HTML v textu paticky v Designeru, tridy ftr-brand*) --- */
+.ftr-brand{display:flex;align-items:center;gap:1.5rem}
+.ftr-brand img{flex:none}
+.ftr-brand p{margin:0}
+.ftr-brand__claim{font-family:#{$font-family-advanced};font-weight:600;font-size:1.25rem;line-height:1.35;max-width:36ch;color:#fff}
+.ftr-brand__hours{margin-top:.35rem!important;font-size:.875rem;color:rgba(255,255,255,.7)}
+@media (max-width:575.98px){.ftr-brand{flex-direction:column;align-items:flex-start;gap:1rem}.ftr-brand__claim{font-size:1.125rem}}
+
+/* ===== 2026-12-08 kosik: krokovac na stredu, lista dopravy zdarma ===== */
+@media (min-width:992px){
+}
+.order-alerts .alert.noah-fs-ok,.order-alerts .alert-cy{background:#fff!important;color:#051a11!important;border:1px solid #e6dece!important}
+.order-alerts .alert.noah-fs-ok strong{color:#2e7d32}
+.order-alerts .noah-fsb{margin:8px 0 2px!important;max-width:none!important;background:#e6dece!important}
+.order-alerts .alert.noah-fs-ok .noah-fsb{display:none!important}
+
+/* ===== 2026-12-08 stranka clanku: plna sirka, 4 sloupce na sirokem monitoru, klidny stitek ===== */
+main:has(.articles-columns) .max.max-w-xl{max-width:100%!important}
+@media (min-width:1500px){main .articles-columns{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pg-txt .hero-main-badge{background:#fff!important;border:1px solid #e6dece;box-shadow:none!important;animation:none!important;padding:6px 14px!important;border-radius:999px}
+.pg-txt .hero-main-badge .badge-icon{display:none!important}
+.pg-txt .hero-main-badge .badge-text{color:#051a11!important;font-size:.8125rem}
+
+/* ===== 2026-12-08 kosik: celkove vyladeni (mensi mezery, poradi a vzhled hlasek, mnozstvi, kupon, doporucene) ===== */
+main:has(>nav.order-tabs){gap:1.75rem!important}
+ul.tabs-order{margin-bottom:0!important}
+.order-alerts{display:flex!important;flex-direction:column}
+.order-alerts .alert:has(.noah-fsb),.order-alerts .alert.noah-fs-ok{order:-1;padding:12px 16px!important;font-size:.9375rem;font-weight:500}
+.order-alerts .alert-cy:not(:has(.noah-fsb)){background:transparent!important;border:0!important;padding:0 2px!important;color:#5f6b5c!important;font-size:.8125rem}
+#snippet--cartAjax input.VoucherCode{background:#fbf8f3!important;border:1px solid #e6dece!important}
+@media (min-width:992px){#snippet--cartAjax .cart-row-product .ui-spinner{border:1px solid #e6dece;border-radius:999px;padding:2px 6px 2px 10px;background:#fff}}
+@media (max-width:991.98px){.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartAjax .ui-spinner{background:#fbf8f3!important}}
+tr[class*=cart-row-addon] a{font-weight:500!important;color:#051a11!important;font-size:.875rem!important}
+/* Kosik: radek duvery pod tlacitky jako prehledny seznam se zelenymi fajfkami */
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartButtonsAjax::after{content:'Odesíláme do 24 hodin\A 30 dní na vrácení peněz\A Vyrábíme v Česku'!important;white-space:pre-line!important;text-align:left!important;font-size:.8125rem!important;line-height:1.75rem!important;color:#051a11!important;padding:.6rem 1rem .6rem 2.6rem;border:1px solid #e6dece;border-radius:14px;background:#fbf8f3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 84'%3E%3Cg fill='none' stroke='%232e7d32' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 14.5l3.5 3.5L13 11'/%3E%3Cpath d='M3 42.5l3.5 3.5L13 39'/%3E%3Cpath d='M3 70.5l3.5 3.5L13 67'/%3E%3C/g%3E%3C/svg%3E") 1rem .6rem/1rem 5.25rem no-repeat}
+html[lang=sk] .max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartButtonsAjax::after{content:'Odosielame do 24 hodín\A 30 dní na vrátenie peňazí\A Vyrábame v Česku'!important}
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--cartButtonsAjax::after{align-self:stretch;width:100%;box-sizing:border-box}
+/* Pocet kusu u ikony kosiku v hlavicce: vzdy kulaty (v Designeru se zaobleni tohoto stitku nenastavi) */
+.badge.BasketTotalQuantity{border-radius:999px!important;box-sizing:border-box!important;min-width:22px!important;min-height:22px!important;height:22px!important;padding:0 5px!important;display:inline-flex!important;align-items:center;justify-content:center;line-height:1!important}
+/* Kosik: misto pro nabidku "dorovnani na dopravu zdarma" drzime predem (skeleton), aby kosik po nacteni skriptu neposkocil.
+   Skript cart-topup prida tridu noah-topup-ready; kdyby se nenacetl, misto se po 4 s samo zavre. */
+.max-w-xxl:has(>#snippet--cartAjax .cart-row-product) .order-alerts:has(.alert-cy):not(.noah-topup-ready)::after{content:'';order:-1;height:114px;border-radius:12px;background:linear-gradient(90deg,#efe9dc 25%,#f8f4ec 37%,#efe9dc 63%);background-size:400% 100%;animation:noahSk 1.4s ease infinite,noahSkHide .01s 4s forwards}
+@keyframes noahSk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes noahSkHide{to{height:0;margin-top:-8px;opacity:0}}
+/* Doporucujeme prikoupit: tecky jen na mobilu a tabletu; na pocitaci jsou sipky a tecek bylo vic nez poloh posuvniku */
+@media (min-width:992px){.products-cart-recommend .swiper-pagination{display:none!important}}
+
+/* prazdny kosik: bez listy dopravy a krokovace */
+main:has(#snippet--cartAjax > .no-item) .order-alerts,
+main:has(#snippet--cartAjax > .no-item) nav.order-tabs { display: none !important; }
+
+/* kategorie: filtry, stitky a razeni v jednom stylu (2026-12-08), desktop podle mobilu */
+.hero-features .feature { background: #fff !important; border: 1px solid #e6dece !important; border-radius: 999px !important; font-weight: 500 !important; color: #051a11 !important; box-shadow: none !important; }
+@media (min-width: 768px) {
+  #collapsedFilter { flex-direction: row !important; flex-wrap: wrap !important; align-items: flex-start !important; gap: .75rem !important; }
+  #collapsedFilter > aside.pfh-options { flex: 1 1 0 !important; min-width: 0; background: #fff !important; box-shadow: none !important; border: 1px solid #e6dece !important; border-radius: 14px !important; overflow: hidden; }
+  #collapsedFilter > aside.pfh-options > .card-header { background: transparent !important; border: 0 !important; position: static !important; padding: .5rem .625rem !important; }
+  #collapsedFilter > aside.pfh-options .nav-tabs { border: 0 !important; gap: .25rem !important; flex-wrap: wrap !important; }
+  #collapsedFilter > aside.pfh-options .nav-tabs .nav-link { background: transparent !important; border: 0 !important; border-radius: 999px !important; padding: .5rem .875rem !important; font-family: $font-family-base !important; font-size: .9375rem !important; font-weight: 600 !important; color: #051a11 !important; line-height: 1.2 !important; margin: 0 !important; transition: background .15s; }
+  #collapsedFilter > aside.pfh-options .nav-tabs .nav-link::before, #collapsedFilter > aside.pfh-options .nav-tabs .nav-link::after { display: none !important; }
+  #collapsedFilter > aside.pfh-options .nav-tabs .nav-link svg { fill: currentColor !important; color: inherit !important; opacity: 1 !important; }
+  #collapsedFilter > aside.pfh-options .nav-tabs .nav-link:hover, #collapsedFilter > aside.pfh-options .nav-tabs .nav-link.active { background: #f6f1e8 !important; }
+  #collapsedFilter > aside.pfh-options .nav-tabs .nav-link.active svg { display: inline-block !important; transform: rotate(180deg); }
+  #collapsedFilter > aside.pfh-options .nav-tabs .nav-link .badge-dot { top: 2px !important; right: 2px !important; left: auto !important; margin: 0 !important; width: 10px !important; height: 10px !important; min-width: 0 !important; padding: 0 !important; border-radius: 50% !important; background: #2e7d32 !important; border: 2px solid #fff !important; box-shadow: none !important; }
+  #collapsedFilter > aside.pfh-options > .tab-content { background: transparent !important; border: 0 !important; padding: 0 !important; }
+  #collapsedFilter > aside.pfh-options > .tab-content > .tab-pane.active { border-top: 1px solid #e6dece; padding: .875rem 1.25rem 1rem; }
+  #collapsedFilter > aside.pfh-fltr-part2 { flex: 0 0 auto !important; background: #fff !important; box-shadow: none !important; border: 1px solid #e6dece !important; border-radius: 14px !important; padding: .5rem .625rem !important; }
+  #collapsedFilter > .pfh-actives, #collapsedFilter > nav.pfh-sorting { flex: 0 0 100% !important; }
+  #collapsedFilter > nav.pfh-sorting { border: 0 !important; gap: .25rem !important; }
+  #collapsedFilter > nav.pfh-sorting .nav-link { background: transparent !important; padding: .5rem 1rem !important; font-family: $font-family-base !important; font-size: .9375rem !important; font-weight: 600 !important; color: #051a11 !important; border: 1px solid transparent !important; margin: 0 !important; border-radius: 999px !important; }
+  #collapsedFilter > nav.pfh-sorting .nav-link::before, #collapsedFilter > nav.pfh-sorting .nav-link::after { display: none !important; }
+  #collapsedFilter > nav.pfh-sorting .nav-link:hover { background: #fbf8f3 !important; }
+  #collapsedFilter > nav.pfh-sorting .nav-link.active { background: #fff !important; border-color: #e6dece !important; }
+}
+#collapsedFilter aside.pfh-fltr-part2 > div { gap: .5rem !important; }
+#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox { padding-left: 0 !important; min-height: 0 !important; }
+#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-label { display: inline-flex !important; align-items: center; background: #fff; border: 1px solid #e6dece; border-radius: 999px; padding: .4375rem .875rem !important; font-family: $font-family-base !important; font-size: .9375rem !important; font-weight: 500 !important; color: #051a11; line-height: 1.2; cursor: pointer; transition: border-color .15s, background .15s; }
+#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-label::before, #collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-label::after { display: none !important; }
+#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-label small { margin-left: .3rem; font-weight: 400; }
+#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-label:hover { border-color: #2e7d32; }
+#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-input:checked ~ .custom-control-label { background: #051a11; border-color: #051a11; color: #fff; }
+#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-input:checked ~ .custom-control-label small { color: #fff !important; }
+#collapsedFilter > .pfh-actives .badge { background: #fff !important; color: #051a11 !important; border: 1px solid #2e7d32 !important; border-radius: 999px !important; box-shadow: none !important; font-family: $font-family-base !important; font-weight: 500 !important; padding: .375rem .75rem !important; }
+#collapsedFilter > .pfh-actives .badge svg { fill: currentColor !important; }
