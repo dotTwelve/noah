@@ -1092,36 +1092,5 @@ html[lang=sk] .max-w-xxl:has(>#snippet--cartAjax .cart-row-product)>#snippet--ca
 main:has(#snippet--cartAjax > .no-item) .order-alerts,
 main:has(#snippet--cartAjax > .no-item) nav.order-tabs { display: none !important; }
 
-/* kategorie: filtry, stitky a razeni v jednom stylu (2026-12-08), desktop podle mobilu */
+/* kategorie: stitky pod nadpisem (vlastni vzhled filtru vracen 2026-12-08, zaloha v redesign/scss/kategorie-filtry-vlastni-vzhled-2026-12-08.scss) */
 .hero-features .feature { background: #fff !important; border: 1px solid #e6dece !important; border-radius: 999px !important; font-weight: 500 !important; color: #051a11 !important; box-shadow: none !important; }
-@media (min-width: 768px) {
-  #collapsedFilter { flex-direction: row !important; flex-wrap: wrap !important; align-items: flex-start !important; gap: .75rem !important; }
-  #collapsedFilter > aside.pfh-options { flex: 1 1 0 !important; min-width: 0; background: #fff !important; box-shadow: none !important; border: 1px solid #e6dece !important; border-radius: 14px !important; overflow: hidden; }
-  #collapsedFilter > aside.pfh-options > .card-header { background: transparent !important; border: 0 !important; position: static !important; padding: .5rem .625rem !important; }
-  #collapsedFilter > aside.pfh-options .nav-tabs { border: 0 !important; gap: .25rem !important; flex-wrap: wrap !important; }
-  #collapsedFilter > aside.pfh-options .nav-tabs .nav-link { background: transparent !important; border: 0 !important; border-radius: 999px !important; padding: .5rem .875rem !important; font-family: $font-family-base !important; font-size: .9375rem !important; font-weight: 600 !important; color: #051a11 !important; line-height: 1.2 !important; margin: 0 !important; transition: background .15s; }
-  #collapsedFilter > aside.pfh-options .nav-tabs .nav-link::before, #collapsedFilter > aside.pfh-options .nav-tabs .nav-link::after { display: none !important; }
-  #collapsedFilter > aside.pfh-options .nav-tabs .nav-link svg { fill: currentColor !important; color: inherit !important; opacity: 1 !important; }
-  #collapsedFilter > aside.pfh-options .nav-tabs .nav-link:hover, #collapsedFilter > aside.pfh-options .nav-tabs .nav-link.active { background: #f6f1e8 !important; }
-  #collapsedFilter > aside.pfh-options .nav-tabs .nav-link.active svg { display: inline-block !important; transform: rotate(180deg); }
-  #collapsedFilter > aside.pfh-options .nav-tabs .nav-link .badge-dot { top: 2px !important; right: 2px !important; left: auto !important; margin: 0 !important; width: 10px !important; height: 10px !important; min-width: 0 !important; padding: 0 !important; border-radius: 50% !important; background: #2e7d32 !important; border: 2px solid #fff !important; box-shadow: none !important; }
-  #collapsedFilter > aside.pfh-options > .tab-content { background: transparent !important; border: 0 !important; padding: 0 !important; }
-  #collapsedFilter > aside.pfh-options > .tab-content > .tab-pane.active { border-top: 1px solid #e6dece; padding: .875rem 1.25rem 1rem; }
-  #collapsedFilter > aside.pfh-fltr-part2 { flex: 0 0 auto !important; background: #fff !important; box-shadow: none !important; border: 1px solid #e6dece !important; border-radius: 14px !important; padding: .5rem .625rem !important; }
-  #collapsedFilter > .pfh-actives, #collapsedFilter > nav.pfh-sorting { flex: 0 0 100% !important; }
-  #collapsedFilter > nav.pfh-sorting { border: 0 !important; gap: .25rem !important; }
-  #collapsedFilter > nav.pfh-sorting .nav-link { background: transparent !important; padding: .5rem 1rem !important; font-family: $font-family-base !important; font-size: .9375rem !important; font-weight: 600 !important; color: #051a11 !important; border: 1px solid transparent !important; margin: 0 !important; border-radius: 999px !important; }
-  #collapsedFilter > nav.pfh-sorting .nav-link::before, #collapsedFilter > nav.pfh-sorting .nav-link::after { display: none !important; }
-  #collapsedFilter > nav.pfh-sorting .nav-link:hover { background: #fbf8f3 !important; }
-  #collapsedFilter > nav.pfh-sorting .nav-link.active { background: #fff !important; border-color: #e6dece !important; }
-}
-#collapsedFilter aside.pfh-fltr-part2 > div { gap: .5rem !important; }
-#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox { padding-left: 0 !important; min-height: 0 !important; }
-#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-label { display: inline-flex !important; align-items: center; background: #fff; border: 1px solid #e6dece; border-radius: 999px; padding: .4375rem .875rem !important; font-family: $font-family-base !important; font-size: .9375rem !important; font-weight: 500 !important; color: #051a11; line-height: 1.2; cursor: pointer; transition: border-color .15s, background .15s; }
-#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-label::before, #collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-label::after { display: none !important; }
-#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-label small { margin-left: .3rem; font-weight: 400; }
-#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-label:hover { border-color: #2e7d32; }
-#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-input:checked ~ .custom-control-label { background: #051a11; border-color: #051a11; color: #fff; }
-#collapsedFilter aside.pfh-fltr-part2 .custom-checkbox .custom-control-input:checked ~ .custom-control-label small { color: #fff !important; }
-#collapsedFilter > .pfh-actives .badge { background: #fff !important; color: #051a11 !important; border: 1px solid #2e7d32 !important; border-radius: 999px !important; box-shadow: none !important; font-family: $font-family-base !important; font-weight: 500 !important; padding: .375rem .75rem !important; }
-#collapsedFilter > .pfh-actives .badge svg { fill: currentColor !important; }
