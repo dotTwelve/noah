@@ -13,7 +13,7 @@
     const OrderSteps = {
         config: {
             // Hranice dopravy zdarma v Kč (stejná jako v nastavení dopravy v Upgates)
-            threshold: 1200
+            threshold: 700
         },
 
         sk: document.documentElement.lang === 'sk',

@@ -14,7 +14,7 @@
     const MiniCart = {
         config: {
             // Hranice dopravy zdarma v Kč, jen záloha, když košík nepošle hlášku
-            threshold: 1200,
+            threshold: 700,
             menuSelector: '#snippet--basketTotalAjax .UserCart, #snippet--basketNavbarAjax .UserCart',
             dropdownSelector: '#snippet--basketTotalAjax .dropdown, #snippet--basketNavbarAjax .dropdown',
             cartUrl: '/cart'
