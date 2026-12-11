@@ -12,8 +12,8 @@
         const showTotalSaving = true;
 
         // Nový vzhled dlaždic (cena za kus velká, kolečko výběru, štítek Nejvýhodnější).
-        // Zatím jen na testovací doméně; po schválení podmínku nahradit hodnotou true.
-        const newLook = location.hostname === 'noah.s3.upgates.shop';
+        // Styl je v _custom.scss v Upgates (blok „mnozstevni slevy 2026-12-11“, třída qd2).
+        const newLook = true;
         if (newLook) {
             containers.addClass('qd2');
             containers.each(function() {
