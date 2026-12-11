@@ -12,7 +12,7 @@
     const FreeShippingBar = {
         config: {
             // Hranice dopravy zdarma v Kč (stejná jako v nastavení dopravy v Upgates)
-            threshold: 1200,
+            threshold: 700,
             alertSelector: '.order-alerts .alert',
             // Hláška o dopravě zdarma se pozná podle textu
             textPattern: /dopravu\s+zdarma/i,
