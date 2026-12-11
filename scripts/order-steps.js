@@ -86,10 +86,10 @@
                 box.className = 'noah-recap-fs' + (mobile ? ' is-mobile' : '');
                 box.setAttribute('role', 'status');
                 if (remaining > 0) {
-                    box.append('Nakupte ještě za ');
+                    box.append('Ještě ');
                     const b = document.createElement('b');
                     b.textContent = this.formatKc(remaining);
-                    box.append(b, ' a máte dopravu zdarma.');
+                    box.append(b, ' a máte dopravu zdarma');
                 } else {
                     const b = document.createElement('b');
                     b.textContent = '✓ Máte dopravu zdarma';
