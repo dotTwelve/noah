@@ -10,6 +10,27 @@
         
         // Zobrazovat v boxech řádek "při N ks ušetříte X Kč"
         const showTotalSaving = true;
+
+        // Nový vzhled dlaždic (cena za kus velká, kolečko výběru, štítek Nejvýhodnější).
+        // Zatím jen na testovací doméně; po schválení podmínku nahradit hodnotou true.
+        const newLook = location.hostname === 'noah.s3.upgates.shop';
+        if (newLook) {
+            containers.addClass('qd2');
+            containers.each(function() {
+                const $h = $(this).children('h3').first();
+                if ($h.length && !$(this).children('.qd-head').length) {
+                    $h.text($h.text().replace(/!\s*$/, ''));
+                    $h.wrap('<div class="qd-head"></div>');
+                    $h.after('<span class="qd-sub">Sleva se v košíku odečte sama</span>');
+                }
+            });
+        }
+        
+        // Popisek pásma v novém vzhledu: "1–2 ks", "3–4 ks", "5 a více ks"
+        function getLabel(range) {
+            if (range.indexOf('+') > -1) return range.replace('+', '') + ' a více ks';
+            return range.replace('-', '–') + ' ks';
+        }
         
         // Získat data z upgates
         function getPriceData() {
@@ -63,6 +84,7 @@
             
             containers.each(function() {
                 const boxes = $(this).find('.discount-boxes .box').toArray();
+                const maxSave = Math.max.apply(null, boxes.map(b => parseInt($(b).data('save')) || 0));
                 
                 boxes.forEach((box, index) => {
                     const $box = $(box);
@@ -76,6 +98,27 @@
                     
                     // Vyčistit box
                     $box.empty();
+                    
+                    if (newLook) {
+                        const minQ = parseInt($box.data('quantity')) || 1;
+                        const total = Math.floor(saved * minQ + 0.0001);
+                        const isBest = savePercent > 0 && savePercent === maxSave;
+                        $box.toggleClass('highlight', savePercent > 0).toggleClass('best', isBest);
+                        if (isBest) $box.append('<span class="qd-tag">Nejvýhodnější</span>');
+                        $box.append(
+                            '<span class="qd-top"><i class="qd-radio"></i>' +
+                            `<span class="quantity">${getLabel(range)}</span>` +
+                            (savePercent > 0 ? `<span class="savings">−${savePercent} %</span>` : '') +
+                            '</span>'
+                        );
+                        $box.append(`<span class="price">${formatPrice(discountedPrice)} ${priceData.symbol} <small>/ ks</small></span>`);
+                        if (savePercent > 0 && total > 0) {
+                            $box.append(`<span class="saved">${minQ} ks: ušetříte ${total} ${priceData.symbol}</span>`);
+                        } else {
+                            $box.append('<span class="qd-base">běžná cena</span>');
+                        }
+                        return;
+                    }
                     
                     if (savePercent > 0) {
                         // Box se slevou
@@ -148,26 +191,18 @@
                 e.preventDefault();
                 const quantity = parseInt($(this).data('quantity'));
                 
-                console.log('Klik na box, quantity:', quantity);
-                
                 if (!isNaN(quantity)) {
                     // Najít input znovu pro jistotu
                     const $input = $('#frmproductForm-quantity');
-                    console.log('Input nalezen:', $input.length > 0);
                     
                     if ($input.length) {
                         const oldVal = $input.val();
-                        console.log('Stará hodnota:', oldVal);
                         
                         $input.val(quantity);
-                        console.log('Nová hodnota nastavena:', $input.val());
                         
                         // Zkusit různé způsoby triggerování
                         $input.trigger('change');
                         $input.change();
-                        
-                        console.log('Change event triggerován');
-                        console.log('Finální hodnota v inputu:', $input.val());
                     }
                     selectBox(quantity);
                 }
