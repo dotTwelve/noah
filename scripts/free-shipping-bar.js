@@ -4,7 +4,7 @@
  * ukazatel, kolik zbývá do dopravy zdarma.
  * (c) 2026 NOAH Natural Products s.r.o.
  *
- * @version 1.1.1
+ * @version 1.2.0
  */
 (function() {
     'use strict';
@@ -50,6 +50,20 @@
             return isNaN(value) ? null : value;
         },
 
+        // "Nakupte ještě za 320 Kč a získáte dopravu zdarma." -> "Ještě 320 Kč a máte dopravu zdarma"
+        // (kratší text se na mobilu vejde na jeden řádek; částka zůstává z Upgates)
+        shortenText(alert) {
+            if (document.documentElement.lang === 'sk') return;
+            const p = alert.querySelector('p') || alert;
+            const text = p.textContent.replace(/\s+/g, ' ').trim();
+            const m = text.match(/^Nakupte ještě za (.+?) a získáte dopravu zdarma\.?$/i);
+            if (!m) return;
+            p.textContent = 'Ještě ';
+            const strong = document.createElement('strong');
+            strong.textContent = m[1];
+            p.append(strong, ' a máte dopravu zdarma');
+        },
+
         render() {
             const alerts = document.querySelectorAll(this.config.alertSelector);
             let found = false;
@@ -60,6 +74,7 @@
                 const remaining = this.parseRemaining(alert.textContent);
                 if (remaining === null) return;
                 found = true;
+                this.shortenText(alert);
 
                 const threshold = this.config.threshold;
                 const percent = Math.max(4, Math.min(100, ((threshold - remaining) / threshold) * 100));

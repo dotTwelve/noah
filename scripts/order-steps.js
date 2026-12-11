@@ -5,7 +5,7 @@
  *   popisek u QR kódu a blok "Co bude dál"
  * (c) 2026 NOAH Natural Products s.r.o.
  *
- * @version 1.0.0
+ * @version 1.0.1
  */
 (function() {
     'use strict';
@@ -35,7 +35,7 @@
             style.textContent = `
                 .noah-recap-fs { padding: 12px 16px; font-size: 13px; line-height: 1.4; color: #051a11;
                     background: #fff; border-bottom: 1px solid #e3e8e0; }
-                .noah-recap-fs.is-mobile { border: 1.5px solid #e3e8e0; border-radius: 12px; margin-bottom: 12px; }
+                .noah-recap-fs.is-mobile { width: 100%; align-self: stretch; box-sizing: border-box; border: 1.5px solid #e3e8e0; border-radius: 12px; margin-bottom: 12px; }
                 .noah-recap-fs b { color: #2e7d32; }
                 .noah-recap-fs .bar { display: block; height: 6px; margin-top: 8px; border-radius: 999px;
                     background: rgba(61, 90, 58, 0.15); overflow: hidden; }
@@ -86,10 +86,10 @@
                 box.className = 'noah-recap-fs' + (mobile ? ' is-mobile' : '');
                 box.setAttribute('role', 'status');
                 if (remaining > 0) {
-                    box.append('Nakupte ještě za ');
+                    box.append('Ještě ');
                     const b = document.createElement('b');
                     b.textContent = this.formatKc(remaining);
-                    box.append(b, ' a máte dopravu zdarma.');
+                    box.append(b, ' a máte dopravu zdarma');
                 } else {
                     const b = document.createElement('b');
                     b.textContent = '✓ Máte dopravu zdarma';

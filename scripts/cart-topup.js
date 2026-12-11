@@ -5,7 +5,7 @@
  * s přidáním do košíku na jedno kliknutí.
  * (c) 2026 NOAH Natural Products s.r.o.
  *
- * @version 1.1.0
+ * @version 1.2.0
  */
 (function() {
     'use strict';
@@ -15,7 +15,7 @@
             alertSelector: '.order-alerts .alert',
             textPattern: /dopravu\s+(zdarma|zadarmo)/i,
             sourceSelector: '.products-cart-recommend article[data-product-id]',
-            maxItems: 3
+            maxItems: 6
         },
 
         init() {
@@ -35,28 +35,26 @@
             const style = document.createElement('style');
             style.id = 'noah-cart-topup-styles';
             style.textContent = `
-                .noah-topup { order: -1; box-sizing: border-box; height: 96px; padding: 10px 14px; overflow: hidden;
-                    background: #fff; border: 1px solid #e6dece; border-radius: 12px; }
-                .noah-topup-title { margin: 0 0 6px !important; font-size: .8125rem; line-height: 18px;
-                    font-weight: 400; color: #5f6b5c; }
-                .noah-topup-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-                .noah-topup-item { display: flex; align-items: center; gap: 10px; height: 50px; box-sizing: border-box;
-                    padding: 4px 10px; background: #fbf8f3; border: 1px solid #e6dece; border-radius: 12px; min-width: 0; }
-                .noah-topup-item img { flex: none; width: 38px; height: 38px; object-fit: cover; border-radius: 8px; }
-                .noah-topup-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+                .noah-topup { order: -1; box-sizing: border-box; min-width: 0; }
+                .noah-topup-title { margin: 0 0 8px !important; font-size: .875rem; line-height: 18px;
+                    font-weight: 600; color: #051a11; }
+                .noah-topup-list { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity;
+                    scrollbar-width: none; padding-bottom: 2px; }
+                .noah-topup-list::-webkit-scrollbar { display: none; }
+                .noah-topup-item { flex: 0 0 150px; scroll-snap-align: start; display: flex; flex-direction: column;
+                    align-items: center; gap: 6px; box-sizing: border-box; padding: 10px; text-align: center;
+                    background: #fff; border: 1px solid #e6dece; border-radius: 14px; min-width: 0; }
+                .noah-topup-item img { flex: none; width: 72px; height: 72px; object-fit: cover; border-radius: 10px; }
+                .noah-topup-info { width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
                 .noah-topup-name { font-size: .8125rem; font-weight: 600; color: #051a11 !important;
-                    text-decoration: none !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+                    text-decoration: none !important; display: -webkit-box; -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
                 .noah-topup-price { font-size: .8125rem; color: #5f6b5c; }
-                .noah-topup-add { flex: none; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer;
-                    background: #2e7d32; color: #fff; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+                .noah-topup-add { margin-top: auto; width: 100%; border: 0; border-radius: 999px; padding: 7px 10px;
+                    cursor: pointer; background: #2e7d32; color: #fff; font-size: .8125rem; font-weight: 600;
+                    white-space: nowrap; }
                 .noah-topup-add:hover { background: #256628; }
                 .noah-topup-add[disabled] { opacity: .6; cursor: default; }
-                @media (max-width: 991.98px) {
-                    .noah-topup-list { display: flex; overflow-x: auto; scroll-snap-type: x proximity;
-                        scrollbar-width: none; margin: 0 -14px; padding: 0 14px; }
-                    .noah-topup-list::-webkit-scrollbar { display: none; }
-                    .noah-topup-item { flex: 0 0 78%; scroll-snap-align: start; }
-                }
             `;
             document.head.appendChild(style);
         },
