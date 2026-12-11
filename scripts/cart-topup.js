@@ -5,7 +5,7 @@
  * s přidáním do košíku na jedno kliknutí.
  * (c) 2026 NOAH Natural Products s.r.o.
  *
- * @version 1.2.0
+ * @version 1.3.0
  */
 (function() {
     'use strict';
@@ -55,6 +55,19 @@
                     white-space: nowrap; }
                 .noah-topup-add:hover { background: #256628; }
                 .noah-topup-add[disabled] { opacity: .6; cursor: default; }
+                /* Desktop: bílá karta, 3 sloupce vodorovných řádků místo úzkých karet */
+                @media (min-width: 992px) {
+                    .noah-topup { background: #fff; border: 1px solid #e6dece; border-radius: 14px; padding: 14px 16px 16px; }
+                    .noah-topup-title { font-size: .9375rem; margin: 0 0 10px !important; }
+                    .noah-topup-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; overflow: visible; }
+                    .noah-topup-item { flex-direction: row; align-items: center; text-align: left; gap: 12px; padding: 8px 10px;
+                        background: #fbf8f3; border-color: #ece4d6; }
+                    .noah-topup-item img { width: 56px; height: 56px; }
+                    .noah-topup-info { flex: 1; }
+                    .noah-topup-name { min-height: 0; font-size: .875rem; }
+                    .noah-topup-price { font-size: .875rem; font-weight: 600; color: #051a11; }
+                    .noah-topup-add { width: auto; margin: 0; flex: none; padding: 7px 16px; }
+                }
             `;
             document.head.appendChild(style);
         },
