@@ -6,7 +6,7 @@
  * jako stránka košíku (changeQuantity, deleteProduct).
  * (c) 2026 NOAH Natural Products s.r.o.
  *
- * @version 1.0.0
+ * @version 1.1.0
  */
 (function() {
     'use strict';
@@ -51,6 +51,8 @@
             if (typeof jQuery !== 'undefined') {
                 jQuery(document).on('show.bs.dropdown', this.config.dropdownSelector, () => self.load());
             }
+            // Návrat tlačítkem Zpět (např. z košíku): stránka je z paměti prohlížeče, srovnat karty
+            window.addEventListener('pageshow', (e) => { if (e.persisted) self.load(); });
         },
 
         parseNumber(text) {
@@ -81,6 +83,7 @@
                 const totalCell = row.querySelector('.cart-col-6') || row.querySelector('td.fw-b') || unitCell;
                 return {
                     key: row.getAttribute('data-keyname'),
+                    productId: (row.getAttribute('data-id') || '').split('_')[0],
                     href: link ? link.getAttribute('href') : '#',
                     title: link ? link.textContent.trim() : '',
                     img: img ? img.getAttribute('src') : '',
@@ -120,6 +123,7 @@
                     if (gen !== this.generation || this.busy) return;
                     const doc = new DOMParser().parseFromString(html, 'text/html');
                     this.state = this.parseCart(doc);
+                    this.syncCards();
                     this.renderAll();
                 })
                 .catch(() => {})
@@ -151,12 +155,33 @@
                 alertBox.innerHTML = snippets['snippet--cartAlertAjax'] || '';
                 wrap.appendChild(alertBox);
                 this.state = this.parseCart(wrap);
+                this.syncCards();
             }
             this.updateHeaderNumbers(snippets['snippet--basketTotalAjax']);
             this.renderAll();
             if (json && json.quantity_exceed) {
                 this.flash(this.txt('Více kusů teď nemáme skladem.', 'Viac kusov teraz nemáme na sklade.'));
             }
+        },
+
+        // Karty produktů na stránce: co už v košíku není, nesmí dál ukazovat "V košíku"
+        syncCards() {
+            if (!this.state) return;
+            const inCart = {};
+            this.state.items.forEach((it) => { if (it.productId) inCart[it.productId] = true; });
+            const sample = document.querySelector('article.p-i:not(.in-cart) a.btn-to-cart');
+            const label = sample ? (sample.getAttribute('title') || 'Do košíku') : this.txt('Do košíku', 'Do košíka');
+            document.querySelectorAll('article.p-i.in-cart[data-product-id]').forEach((card) => {
+                if (inCart[card.getAttribute('data-product-id')]) return;
+                card.classList.remove('in-cart');
+                const btn = card.querySelector('a.btn-in-cart');
+                if (!btn) return;
+                btn.classList.remove('btn-in-cart', 'sh-0', 'bov-bl-o-5');
+                btn.classList.add('btn-to-cart', 'bg-co', 'sh-md', 'c-wh');
+                btn.setAttribute('title', label);
+                const span = btn.querySelector('span');
+                if (span) span.textContent = label;
+            });
         },
 
         updateHeaderNumbers(totalSnippet) {
