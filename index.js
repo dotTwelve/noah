@@ -2,7 +2,7 @@
  * NOAH Scripts Loader
  * Hlavní loader pro všechny skripty e-shopu
  * 
- * @version 1.11.0
+ * @version 1.12.0
  */
 
 (function() {
@@ -111,12 +111,19 @@
                 enabled: true,
                 description: 'Košík: dorovnání na dopravu zdarma jedním kliknutím',
                 dependencies: ['jquery']
+            },
+            {
+                name: 'order-steps',
+                file: 'scripts/order-steps.js',
+                enabled: true,
+                testOnly: true,
+                description: 'Doprava a platba, dodací údaje, objednávka přijata: doprava zdarma v rekapitulaci, Kopírovat, Co bude dál'
             }
         ],
         // Skripty s testOnly: true se načtou jen na testovací doméně.
         // Nový skript nejdřív přidejte s testOnly: true, po schválení testOnly odstraňte.
         testHosts: ['noah.s3.upgates.shop'],
-        version: '1.11.0',
+        version: '1.12.0',
         debug: false
     };
     
